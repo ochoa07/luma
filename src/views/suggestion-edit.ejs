@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'Edit suggestion | Luma'
+    }) %>
+</head>
+<body>
+    <main class="welcome-screen">
+        <a class="wordmark" href="/">Luma</a>
+
+        <section class="resource-manager" aria-labelledby="page-title">
+            <h1 id="page-title">Update your suggestion</h1>
+
+            <p>Make your changes, then send it back for review.</p>
+
+            <% if (error) { %>
+                <p id="form-error" class="resource-form-error" role="alert">
+                    <%= error %>
+                </p>
+            <% } %>
+
+            <form
+                class="resource-form"
+                action="/suggestions/<%= suggestion.id %>/edit"
+                method="post"
+                <% if (error) { %>aria-describedby="form-error"<% } %>
+            >
+                <label for="title">Title</label>
+                <input
+                    id="title"
+                    name="title"
+                    type="text"
+                    value="<%= suggestion.title %>"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="message">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="7"
+                    maxlength="1000"
+                    required
+                ><%= suggestion.message %></textarea>
+
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required>
+                    <option value="" disabled
+                        <%= suggestion.topic === '' ? 'selected' : '' %>>
+                        Choose a topic
+                    </option>
+
+                    <% topics.forEach((topic) => { %>
+                        <option
+                            value="<%= topic %>"
+                            <%= suggestion.topic === topic ? 'selected' : '' %>
+                        >
+                            <%= topic %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <label for="resourceType">Resource type</label>
+                <select id="resourceType" name="resourceType" required>
+                    <option value="" disabled
+                        <%= suggestion.resource_type === '' ? 'selected' : '' %>>
+                        Choose a resource type
+                    </option>
+
+                    <% types.forEach((type) => { %>
+                        <option
+                            value="<%= type %>"
+                            <%= suggestion.resource_type === type ? 'selected' : '' %>
+                        >
+                            <%= type %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <button
+                    class="welcome-link welcome-link--primary"
+                    type="submit"
+                >
+                    Send back for review
+                </button>
+
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/suggestions"
+                >
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

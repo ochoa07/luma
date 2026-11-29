@@ -52,6 +52,14 @@
                         <li class="journal-entry">
                             <p class="journal-entry-text"><%= suggestion.title %></p>
                             <small style="text-transform: capitalize"><%= suggestion.status.replaceAll('_', ' ') %></small>
+                            <% if (suggestion.status === 'needs_changes') { %>
+                                <a
+                                    class="welcome-link welcome-link--secondary"
+                                    href="/suggestions/<%= suggestion.id %>/edit"
+                                >
+                                    Update suggestion
+                                </a>
+                            <% } %>
                             <details class="journal-action">
                                 <summary>View history</summary>
 

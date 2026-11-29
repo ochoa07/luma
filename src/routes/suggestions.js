@@ -4,10 +4,20 @@ import { requireSignIn } from '../middleware/require-sign-in.js';
 
 export default function createSuggestionsRouter(options) {
     const router = Router();
-    const { showSuggestions, submitSuggestion } = createSuggestionsController(options);
 
-    router.get('/', requireSignIn, showSuggestions);
-    router.post('/', requireSignIn, submitSuggestion);
+    const {
+        showSuggestions,
+        submitSuggestion,
+        showEditSuggestion,
+        submitSuggestionEdit,
+    } = createSuggestionsController(options);
+
+    router.use(requireSignIn);
+
+    router.get('/', showSuggestions);
+    router.post('/', submitSuggestion);
+    router.get('/:id/edit', showEditSuggestion);
+    router.post('/:id/edit', submitSuggestionEdit);
 
     return router;
 }

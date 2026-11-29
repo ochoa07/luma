@@ -2,7 +2,7 @@ import { pool } from '../db.js';
 
 export async function listSuggestionsByUser(userId) {
     const { rows } = await pool.query(
-        `SELECT s.title, s.status,
+        `SELECT s.id, s.title, s.status,
             COALESCE(
                 (
                     SELECT json_agg(
@@ -43,6 +43,47 @@ export async function createSuggestion(
          SELECT id, user_id, status FROM new_suggestion`,
         [userId, title, message, topic, resourceType]
     );
+}
+
+export async function findEditableSuggestion(suggestionId, userId) {
+    const { rows } = await pool.query(
+        `SELECT id, title, message, topic, resource_type, status
+         FROM resource_suggestions
+         WHERE id = $1
+           AND user_id = $2
+           AND status = 'needs_changes'`,
+        [suggestionId, userId]
+    );
+
+    return rows[0] ?? null;
+}
+
+export async function resubmitSuggestion(
+    suggestionId,
+    userId,
+    { title, message, topic, resourceType }
+) {
+    const { rowCount } = await pool.query(
+        `WITH updated_suggestion AS (
+            UPDATE resource_suggestions
+            SET title = $3,
+                message = $4,
+                topic = $5,
+                resource_type = $6,
+                status = 'submitted'
+            WHERE id = $1
+              AND user_id = $2
+              AND status = 'needs_changes'
+            RETURNING id, user_id, status
+         )
+         INSERT INTO suggestion_status_history
+             (suggestion_id, changed_by, status, feedback)
+         SELECT id, user_id, status, 'Updated and resubmitted.'
+         FROM updated_suggestion`,
+        [suggestionId, userId, title, message, topic, resourceType]
+    );
+
+    return rowCount > 0;
 }
 
 export async function listSuggestionsForReview() {

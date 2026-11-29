@@ -30,6 +30,23 @@
                     <a class="welcome-link welcome-link--secondary" href="/suggestions">
                         Suggest a resource
                     </a>
+                    <% if (role === 'admin') { %>
+                        <a
+                            class="welcome-link welcome-link--secondary"
+                            href="/admin"
+                        >
+                            Admin dashboard
+                        </a>
+                    <% } %>
+
+                    <% if (role === 'contributor' || role === 'admin') { %>
+                        <a
+                            class="welcome-link welcome-link--secondary"
+                            href="/review/suggestions"
+                        >
+                            Review suggestions
+                        </a>
+                    <% } %>
                 </div>
 
                 <form class="signup-form" action="/signout" method="post">
