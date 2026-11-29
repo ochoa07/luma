@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'Approved suggestions | Luma'
+    }) %>
+</head>
+<body>
+    <main class="welcome-screen">
+        <a class="wordmark" href="/">Luma</a>
+
+        <section class="resource-manager" aria-labelledby="page-title">
+            <h1 id="page-title">Approved suggestions</h1>
+
+            <div class="welcome-actions">
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/admin"
+                >
+                    Back to dashboard
+                </a>
+
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/review/suggestions"
+                >
+                    Review suggestions
+                </a>
+            </div>
+
+            <% if (suggestions.length === 0) { %>
+                <p>No approved suggestions are waiting to be published.</p>
+            <% } else { %>
+                <div class="resource-list">
+                    <% suggestions.forEach((suggestion) => { %>
+                        <article class="resource-card">
+                            <h2><%= suggestion.title %></h2>
+
+                            <p class="resource-meta">
+                                <%= suggestion.resource_type %>
+                                · <%= suggestion.topic %>
+                            </p>
+
+                            <p class="resource-message"><%= suggestion.message %></p>
+
+                            <form
+                                action="/admin/suggestions/<%= suggestion.id %>/publish"
+                                method="post"
+                            >
+                                <button
+                                    class="welcome-link welcome-link--primary"
+                                    type="submit"
+                                >
+                                    Publish resource
+                                </button>
+                            </form>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

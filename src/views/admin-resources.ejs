@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', { title: 'Manage resources | Luma' }) %>
+</head>
+<body>
+    <main class="welcome-screen">
+        <a class="wordmark" href="/">Luma</a>
+
+        <section class="resource-manager" aria-labelledby="page-title">
+            <h1 id="page-title">Manage resources</h1>
+
+            <div class="welcome-actions">
+                <a
+                    class="welcome-link welcome-link--primary"
+                    href="/admin/resources/new"
+                >
+                    Add a resource
+                </a>
+
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/admin"
+                >
+                    Back to dashboard
+                </a>
+            </div>
+
+            <% if (resources.length === 0) { %>
+                <p>No resources yet. Add a message to get started.</p>
+            <% } else { %>
+                <div class="resource-list">
+                    <% resources.forEach((resource) => { %>
+                        <article class="resource-card">
+                            <h2><%= resource.title %></h2>
+
+                            <p class="resource-meta">
+                                <%= resource.resource_type %>
+                                · <%= resource.topic %>
+                                · <%= resource.is_published ? 'Published' : 'Draft' %>
+                            </p>
+
+                            <p class="resource-message"><%= resource.message %></p>
+
+                            <a
+                                class="welcome-link welcome-link--secondary"
+                                href="/admin/resources/<%= resource.id %>/edit"
+                            >
+                                Edit resource
+                            </a>
+
+                            <details class="resource-delete">
+                                <summary>Delete resource</summary>
+
+                                <p>
+                                    This permanently deletes the resource
+                                    and removes it from members’ saved messages.
+                                </p>
+
+                                <form
+                                    action="/admin/resources/<%= resource.id %>/delete"
+                                    method="post"
+                                >
+                                    <button class="danger-button" type="submit">
+                                        Permanently delete
+                                    </button>
+                                </form>
+                            </details>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

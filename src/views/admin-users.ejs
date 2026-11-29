@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'Manage users | Luma'
+    }) %>
+</head>
+<body>
+    <main class="welcome-screen">
+        <a class="wordmark" href="/">Luma</a>
+
+        <section class="resource-manager" aria-labelledby="page-title">
+            <h1 id="page-title">Manage users</h1>
+
+            <div class="welcome-actions">
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/admin"
+                >
+                    Back to dashboard
+                </a>
+            </div>
+
+            <% if (error) { %>
+                <p class="resource-form-error" role="alert">
+                    <%= error %>
+                </p>
+            <% } %>
+
+            <% if (users.length === 0) { %>
+                <p>No accounts found.</p>
+            <% } else { %>
+                <div class="resource-list">
+                    <% users.forEach((user) => { %>
+                        <article class="resource-card">
+                            <h2><%= user.first_name %></h2>
+                            <p><%= user.email %></p>
+
+                            <p class="resource-meta">
+                                Current role: <%= user.role %>
+                            </p>
+
+                            <form
+                                class="resource-form"
+                                action="/admin/users/<%= user.id %>/role"
+                                method="post"
+                            >
+                                <label for="role-<%= user.id %>">
+                                    Role for <%= user.email %>
+                                </label>
+
+                                <select
+                                    id="role-<%= user.id %>"
+                                    name="role"
+                                    required
+                                >
+                                    <% roles.forEach((role) => { %>
+                                        <option
+                                            value="<%= role %>"
+                                            <%= user.role === role ? 'selected' : '' %>
+                                        >
+                                            <%= role %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+
+                                <button
+                                    class="welcome-link welcome-link--primary"
+                                    type="submit"
+                                >
+                                    Save role
+                                </button>
+                            </form>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

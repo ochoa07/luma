@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: resource.id ? 'Edit resource | Luma' : 'Add a resource | Luma'
+    }) %>
+</head>
+<body>
+    <main class="welcome-screen">
+        <a class="wordmark" href="/">Luma</a>
+
+        <section class="resource-manager" aria-labelledby="page-title">
+            <h1 id="page-title">
+                <%= resource.id ? 'Edit resource' : 'Add a resource' %>
+            </h1>
+
+            <% if (error) { %>
+                <p id="form-error" class="resource-form-error" role="alert">
+                    <%= error %>
+                </p>
+            <% } %>
+
+            <form
+                class="resource-form"
+                action="<%= resource.id
+                    ? `/admin/resources/${resource.id}/edit`
+                    : '/admin/resources' %>"
+                method="post"
+                <% if (error) { %>aria-describedby="form-error"<% } %>
+            >
+                <label for="title">Title</label>
+                <input
+                    id="title"
+                    name="title"
+                    type="text"
+                    value="<%= resource.title %>"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="message">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="7"
+                    maxlength="1000"
+                    required
+                ><%= resource.message %></textarea>
+
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required>
+                    <option value="" disabled
+                        <%= resource.topic === '' ? 'selected' : '' %>>
+                        Choose a topic
+                    </option>
+
+                    <% topics.forEach((topic) => { %>
+                        <option
+                            value="<%= topic %>"
+                            <%= resource.topic === topic ? 'selected' : '' %>
+                        >
+                            <%= topic %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <label for="resourceType">Resource type</label>
+                <select id="resourceType" name="resourceType" required>
+                    <option value="" disabled
+                        <%= resource.resource_type === '' ? 'selected' : '' %>>
+                        Choose a resource type
+                    </option>
+
+                    <% types.forEach((type) => { %>
+                        <option
+                            value="<%= type %>"
+                            <%= resource.resource_type === type ? 'selected' : '' %>
+                        >
+                            <%= type %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <label class="resource-publish" for="isPublished">
+                    <input
+                        id="isPublished"
+                        name="isPublished"
+                        type="checkbox"
+                        <%= resource.is_published ? 'checked' : '' %>
+                    >
+                    Make this message available to members
+                </label>
+
+                <button
+                    class="welcome-link welcome-link--primary"
+                    type="submit"
+                >
+                    <%= resource.id ? 'Save changes' : 'Add resource' %>
+                </button>
+
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/admin/resources"
+                >
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

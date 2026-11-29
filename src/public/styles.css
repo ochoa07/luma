@@ -395,3 +395,127 @@ a.wordmark {
     font-size: 2rem;
     font-weight: 650;
 }
+
+.resource-manager {
+    width: min(100%, 48rem);
+    min-width: 0;
+}
+
+.resource-manager > h1 {
+    margin-top: 0;
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.resource-manager > .welcome-actions {
+    margin-bottom: 2rem;
+}
+
+.resource-list {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.resource-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid #625a85;
+    border-radius: 1rem;
+    background: #181e3a;
+    overflow-wrap: anywhere;
+}
+
+.resource-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.4rem;
+}
+
+.resource-meta {
+    color: #c4bedb;
+    font-size: 0.95rem;
+}
+
+.resource-message {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.resource-delete {
+    margin-top: 1.25rem;
+}
+
+.resource-delete summary {
+    width: fit-content;
+    color: #ffc1d1;
+    cursor: pointer;
+}
+
+.danger-button {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ffc1d1;
+    border-radius: 0.75rem;
+    color: #ffc1d1;
+    background: #181e3a;
+    font: inherit;
+    cursor: pointer;
+}
+
+.danger-button:focus-visible,
+.resource-delete summary:focus-visible {
+    outline: 2px solid #8ec5ff;
+    outline-offset: 4px;
+}
+
+.resource-form {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.resource-form input[type="text"],
+.resource-form textarea,
+.resource-form select {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #625a85;
+    border-radius: 0.75rem;
+    color: #f6f4ff;
+    background: #181e3a;
+    font: inherit;
+}
+
+.resource-form textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.resource-form input:focus-visible,
+.resource-form textarea:focus-visible,
+.resource-form select:focus-visible {
+    outline: 2px solid #8ec5ff;
+    outline-offset: 3px;
+}
+
+.resource-publish {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.resource-publish input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    accent-color: #d3adff;
+}
+
+.resource-form-error {
+    padding: 1rem;
+    border: 1px solid #ffc1d1;
+    border-radius: 0.75rem;
+    color: #ffc1d1;
+    background: #181e3a;
+}

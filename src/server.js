@@ -11,6 +11,9 @@ import reviewSuggestionsRouter from './routes/review-suggestions.js';
 import savedResourcesRouter from './routes/saved-resources.js';
 import { errorHandler } from './middleware/error-handler.js';
 import adminRouter from './routes/admin.js';
+import createAdminResourcesRouter from './routes/admin-resources.js';
+import adminSuggestionsRouter from './routes/admin-suggestions.js';
+import adminUsersRouter from './routes/admin-users.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -77,6 +80,15 @@ app.use('/suggestions', createSuggestionsRouter({
 app.use('/review/suggestions', reviewSuggestionsRouter);
 
 app.use('/admin', adminRouter);
+
+app.use('/admin/resources', createAdminResourcesRouter({
+    topics: comfortTopics,
+    types: resourceTypes.filter((type) => type !== 'Anything'),
+}));
+
+app.use('/admin/suggestions', adminSuggestionsRouter);
+
+app.use('/admin/users', adminUsersRouter);
 
 app.use((req, res) => {
     return res.status(404).render('404');

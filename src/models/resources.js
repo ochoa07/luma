@@ -51,3 +51,72 @@ export async function unsaveResource(userId, resourceId) {
         [userId, resourceId]
     );
 }
+
+export async function listAllResources() {
+    const { rows } = await pool.query(
+        `SELECT id, title, message, topic, resource_type, is_published
+         FROM resources
+         ORDER BY id DESC`
+    );
+
+    return rows;
+}
+
+export async function findResourceById(id) {
+    const { rows } = await pool.query(
+        `SELECT id, title, message, topic, resource_type, is_published
+         FROM resources
+         WHERE id = $1`,
+        [id]
+    );
+
+    return rows[0] ?? null;
+}
+
+export async function createResource({
+    title,
+    message,
+    topic,
+    resourceType,
+    isPublished,
+}) {
+    const { rows } = await pool.query(
+        `INSERT INTO resources
+            (title, message, topic, resource_type, is_published)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING id`,
+        [title, message, topic, resourceType, isPublished]
+    );
+
+    return rows[0];
+}
+
+export async function updateResource(id, {
+    title,
+    message,
+    topic,
+    resourceType,
+    isPublished,
+}) {
+    const { rowCount } = await pool.query(
+        `UPDATE resources
+         SET title = $1,
+             message = $2,
+             topic = $3,
+             resource_type = $4,
+             is_published = $5
+         WHERE id = $6`,
+        [title, message, topic, resourceType, isPublished, id]
+    );
+
+    return rowCount > 0;
+}
+
+export async function deleteResource(id) {
+    const { rowCount } = await pool.query(
+        'DELETE FROM resources WHERE id = $1',
+        [id]
+    );
+
+    return rowCount > 0;
+}

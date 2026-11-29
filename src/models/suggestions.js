@@ -94,3 +94,40 @@ export async function recordSuggestionDecision(
 
     return rowCount > 0;
 }
+
+export async function listApprovedSuggestions() {
+    const { rows } = await pool.query(
+        `SELECT id, title, message, topic, resource_type
+         FROM resource_suggestions
+         WHERE status = 'approved'
+         ORDER BY created_at, id`
+    );
+
+    return rows;
+}
+
+export async function publishSuggestion(suggestionId, adminId) {
+    const { rowCount } = await pool.query(
+        `WITH published_suggestion AS (
+            UPDATE resource_suggestions
+            SET status = 'published'
+            WHERE id = $1 AND status = 'approved'
+            RETURNING id, title, message, topic, resource_type
+         ),
+         new_resource AS (
+            INSERT INTO resources
+                (title, message, topic, resource_type, is_published)
+            SELECT title, message, topic, resource_type, true
+            FROM published_suggestion
+            RETURNING id
+         )
+         INSERT INTO suggestion_status_history
+             (suggestion_id, changed_by, status)
+         SELECT suggestion.id, $2, 'published'
+         FROM published_suggestion AS suggestion
+         CROSS JOIN new_resource`,
+        [suggestionId, adminId]
+    );
+
+    return rowCount > 0;
+}
