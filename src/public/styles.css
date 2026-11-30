@@ -519,3 +519,77 @@ a.wordmark {
     color: #ffc1d1;
     background: #181e3a;
 }
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #514677;
+    border-radius: 1rem;
+    background: #10152f;
+}
+
+.site-brand {
+    color: #f6f4ff;
+    font-size: 1.5rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.site-header nav {
+    min-width: 0;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a,
+.site-nav button {
+    display: inline-block;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.65rem;
+    color: #d8d2ec;
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.site-nav form {
+    margin: 0;
+}
+
+.site-nav a:hover,
+.site-nav button:hover {
+    color: #fff;
+    background: #262547;
+}
+
+.site-brand:focus-visible,
+.site-nav a:focus-visible,
+.site-nav button:focus-visible {
+    outline: 2px solid #8ec5ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+    .site-header nav {
+        width: 100%;
+    }
+
+    .site-nav {
+        gap: 0.25rem;
+    }
+}

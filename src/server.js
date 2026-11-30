@@ -15,6 +15,7 @@ import createAdminResourcesRouter from './routes/admin-resources.js';
 import adminSuggestionsRouter from './routes/admin-suggestions.js';
 import adminUsersRouter from './routes/admin-users.js';
 import { findUserRoleById } from './models/users.js';
+import { currentUser } from './middleware/current-user.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -49,6 +50,8 @@ app.use(session({
         secure: isProduction,
     },
 }));
+
+app.use(currentUser);
 
 const comfortTopics = [
     'Peace', 'Hope', 'Strength', 'Feeling loved', 'Direction',
