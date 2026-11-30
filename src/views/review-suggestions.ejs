@@ -1,59 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Review suggestions | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Review suggestions | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen review-screen">
         <section class="signup" aria-labelledby="review-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
             <h1 id="review-title">Review suggestions</h1>
 
+            <p class="review-intro">
+                Help make the messages shared here thoughtful and encouraging.
+            </p>
+
             <% if (suggestions.length === 0) { %>
-                <p>No suggestions are waiting for review.</p>
+                <div class="review-empty">
+                    <span aria-hidden="true">✧</span>
+                    <h2>You’re all caught up.</h2>
+                    <p>No suggestions are waiting for review.</p>
+                </div>
             <% } else { %>
-                <ul class="journal-entries" role="list">
+                <ul class="review-list" role="list">
                     <% suggestions.forEach((suggestion) => { %>
-                        <li class="journal-entry">
+                        <%
+                            const hasFeedbackError =
+                                typeof errorSuggestionId !== 'undefined' &&
+                                Number(errorSuggestionId) === Number(suggestion.id) &&
+                                typeof reviewError === 'string' &&
+                                reviewError.length > 0;
+                        %>
+
+                        <li class="review-card">
+                            <div class="review-badges">
+                                <span class="review-type">
+                                    <%= suggestion.resource_type %>
+                                </span>
+
+                                <span
+                                    class="review-status <%= suggestion.status === 'submitted'
+                                        ? 'review-status--submitted'
+                                        : 'review-status--progress' %>"
+                                >
+                                    <%= suggestion.status === 'submitted'
+                                        ? 'Submitted'
+                                        : 'Under review' %>
+                                </span>
+                            </div>
+
                             <h2><%= suggestion.title %></h2>
-                            <p class="journal-entry-text"><%= suggestion.message %></p>
-                            <p><%= suggestion.resource_type %> · <%= suggestion.topic %></p>
-                            <p><%= suggestion.status === 'submitted' ? 'Submitted' : 'Under review' %></p>
+
+                            <p class="review-message"><%= suggestion.message %></p>
+
+                            <p class="review-topic">
+                                Topic: <%= suggestion.topic %>
+                            </p>
 
                             <% if (suggestion.status === 'submitted') { %>
-                                <form class="signup-form"
+                                <form
+                                    class="review-form"
                                     action="/review/suggestions/<%= suggestion.id %>/start"
-                                    method="post">
-                                    <button type="submit">Start review</button>
+                                    method="post"
+                                >
+                                    <button
+                                        class="review-start"
+                                        type="submit"
+                                    >
+                                        Start review
+                                    </button>
                                 </form>
                             <% } %>
+
                             <% if (suggestion.status === 'under_review') { %>
-                            <form class="signup-form check-in-form"
-                                action="/review/suggestions/<%= suggestion.id %>/decision"
-                                method="post">
-                                <label for="feedback-<%= suggestion.id %>">Feedback for the member</label>
-                                <textarea id="feedback-<%= suggestion.id %>" name="feedback"
-                                    rows="3" maxlength="500"></textarea>
+                                <form
+                                    class="review-form"
+                                    action="/review/suggestions/<%= suggestion.id %>/decision"
+                                    method="post"
+                                >
+                                    <label for="feedback-<%= suggestion.id %>">
+                                        Feedback for the member
+                                    </label>
 
-                                <button type="submit" name="decision" value="approved">
-                                    Approve
-                                </button>
+                                    <p
+                                        class="review-feedback-hint"
+                                        id="feedback-hint-<%= suggestion.id %>"
+                                    >
+                                        Add a reason when requesting changes or
+                                        rejecting a suggestion. Feedback is
+                                        optional when approving. Maximum 500 characters.
+                                    </p>
 
-                                <button type="submit" name="decision" value="needs_changes">
-                                    Request changes
-                                </button>
+                                    <% if (hasFeedbackError) { %>
+                                        <p
+                                            class="review-field-error"
+                                            id="feedback-error-<%= suggestion.id %>"
+                                            role="alert"
+                                        >
+                                            <%= reviewError %>
+                                        </p>
+                                    <% } %>
 
-                                <button type="submit" name="decision" value="rejected">
-                                    Reject suggestion
-                                </button>
-                            </form>
-                        <% } %>
+                                    <textarea
+                                        id="feedback-<%= suggestion.id %>"
+                                        name="feedback"
+                                        rows="3"
+                                        maxlength="500"
+                                        aria-describedby="feedback-hint-<%= suggestion.id %><%= hasFeedbackError
+                                            ? ` feedback-error-${suggestion.id}`
+                                            : '' %>"
+                                        <% if (hasFeedbackError) { %>
+                                            aria-invalid="true"
+                                            autofocus
+                                        <% } %>
+                                        placeholder="Write a kind, specific note…"
+                                    ><%= hasFeedbackError && typeof feedbackValue === 'string' ? feedbackValue : '' %></textarea>
+
+                                    <div class="review-decisions">
+                                        <button
+                                            class="review-approve"
+                                            type="submit"
+                                            name="decision"
+                                            value="approved"
+                                        >
+                                            Approve
+                                        </button>
+
+                                        <button
+                                            class="review-changes"
+                                            type="submit"
+                                            name="decision"
+                                            value="needs_changes"
+                                        >
+                                            Request changes
+                                        </button>
+
+                                        <button
+                                            class="review-reject"
+                                            type="submit"
+                                            name="decision"
+                                            value="rejected"
+                                        >
+                                            Reject suggestion
+                                        </button>
+                                    </div>
+                                </form>
+                            <% } %>
                         </li>
                     <% }); %>
                 </ul>
             <% } %>
+
+            <p class="review-home">
+                <a href="/">← Back home</a>
+            </p>
         </section>
     </main>
 </body>

@@ -1,28 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Page not found | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Page not found | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <div class="welcome">
+    <main class="welcome-screen fallback-screen">
+        <section class="fallback-content" aria-labelledby="page-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1>This page wandered off.</h1>
-            <p>Let’s get you back home.</p>
+            <div class="fallback-card">
+                <span class="fallback-badge">404 · Page not found</span>
 
-            <div class="welcome-actions">
-                <a class="welcome-link welcome-link--primary" href="/">
-                    Back to Luma
-                </a>
+                <h1 id="page-title">This page wandered off.</h1>
+
+                <p>
+                    We couldn’t find the page you’re looking for.
+                    Let’s get you back somewhere familiar.
+                </p>
+
+                <a class="fallback-home" href="/">Back to Luma</a>
             </div>
-        </div>
+        </section>
     </main>
 </body>
 </html>

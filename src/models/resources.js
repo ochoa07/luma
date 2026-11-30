@@ -2,7 +2,8 @@ import { pool } from '../db.js';
 
 export async function findComfortResource(topic, resourceType) {
     const { rows } = await pool.query(
-        `SELECT id, title, message, resource_type, topic
+        `SELECT id, title, message, resource_type, topic,
+                author, source, source_url
          FROM resources
          WHERE is_published = true
            AND (topic = $1 OR topic = 'Just something encouraging')
@@ -33,7 +34,8 @@ export async function saveResource(userId, resourceId) {
 
 export async function listSavedResources(userId) {
     const { rows } = await pool.query(
-        `SELECT r.id, r.title, r.message, r.resource_type
+        `SELECT r.id, r.title, r.message, r.resource_type,
+                r.author, r.source, r.source_url
          FROM saved_resources AS s
          JOIN resources AS r ON r.id = s.resource_id
          WHERE s.user_id = $1 AND r.is_published = true
@@ -54,7 +56,8 @@ export async function unsaveResource(userId, resourceId) {
 
 export async function listAllResources() {
     const { rows } = await pool.query(
-        `SELECT id, title, message, topic, resource_type, is_published
+        `SELECT id, title, message, topic, resource_type, is_published,
+                author, source, source_url
          FROM resources
          ORDER BY id DESC`
     );
@@ -64,7 +67,8 @@ export async function listAllResources() {
 
 export async function findResourceById(id) {
     const { rows } = await pool.query(
-        `SELECT id, title, message, topic, resource_type, is_published
+        `SELECT id, title, message, topic, resource_type, is_published,
+                author, source, source_url
          FROM resources
          WHERE id = $1`,
         [id]
@@ -79,13 +83,26 @@ export async function createResource({
     topic,
     resourceType,
     isPublished,
+    author = null,
+    source = null,
+    sourceUrl = null,
 }) {
     const { rows } = await pool.query(
         `INSERT INTO resources
-            (title, message, topic, resource_type, is_published)
-         VALUES ($1, $2, $3, $4, $5)
+            (title, message, topic, resource_type, is_published,
+             author, source, source_url)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          RETURNING id`,
-        [title, message, topic, resourceType, isPublished]
+        [
+            title,
+            message,
+            topic,
+            resourceType,
+            isPublished,
+            author,
+            source,
+            sourceUrl,
+        ]
     );
 
     return rows[0];
@@ -97,6 +114,9 @@ export async function updateResource(id, {
     topic,
     resourceType,
     isPublished,
+    author = null,
+    source = null,
+    sourceUrl = null,
 }) {
     const { rowCount } = await pool.query(
         `UPDATE resources
@@ -104,9 +124,22 @@ export async function updateResource(id, {
              message = $2,
              topic = $3,
              resource_type = $4,
-             is_published = $5
-         WHERE id = $6`,
-        [title, message, topic, resourceType, isPublished, id]
+             is_published = $5,
+             author = $6,
+             source = $7,
+             source_url = $8
+         WHERE id = $9`,
+        [
+            title,
+            message,
+            topic,
+            resourceType,
+            isPublished,
+            author,
+            source,
+            sourceUrl,
+            id,
+        ]
     );
 
     return rowCount > 0;

@@ -6,8 +6,7 @@
 <body>
     <%- include('partials/nav') %>
 
-    <main class="welcome-screen">
-        <span class="wordmark">Luma</span>
+    <main class="welcome-screen home-screen">
 
         <div class="welcome">
             <div class="glow-pair" aria-hidden="true">
@@ -15,8 +14,14 @@
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1><%= firstName ? `Hey, ${firstName}.` : 'Welcome to Luma.' %></h1>
-            <p>Good to see you.</p>
+            <h1><%= firstName ? `Hey, ${firstName}.` : 'A little space for you.' %></h1>
+
+                <p>
+                    <%= firstName
+                        ? 'How’s your day been? Take a moment for yourself.'
+                        : 'Check in with yourself, find some comfort, or write about the good in your day.'
+                    %>
+                </p>
 
             <% if (firstName) { %>
                 <div class="welcome-actions">
@@ -51,9 +56,6 @@
                     <% } %>
                 </div>
 
-                <form class="signup-form" action="/signout" method="post">
-                    <button type="submit">Sign out</button>
-                </form>
             <% } else { %>
                 <div class="welcome-actions">
                     <a class="welcome-link welcome-link--primary" href="/signin">

@@ -5,9 +5,8 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen signin-screen">
         <section class="signup" aria-labelledby="signin-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
@@ -22,17 +21,32 @@
 
             <form class="signup-form" action="/signin" method="post">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email"
-                    autocomplete="username" required>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    required
+                >
 
                 <label for="password">Password</label>
-                <input id="password" name="password" type="password"
-                    autocomplete="current-password" required>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
 
                 <button type="submit">Sign in</button>
             </form>
 
-            <p>New here? <a href="/signup">Create an account</a></p>
+            <p class="signin-footer">
+                New here?
+                <a class="create-account-link" href="/signup">
+                    Create an account
+                </a>
+            </p>
         </section>
     </main>
 </body>

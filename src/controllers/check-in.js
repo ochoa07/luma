@@ -43,22 +43,26 @@ export function createCheckInController({ topics, types }) {
     }
 
     async function submitComfort(req, res) {
-        const { topic, resourceType } = req.body ?? {};
+    const { topic, resourceType } = req.body ?? {};
 
-        if (!topics.includes(topic) || !types.includes(resourceType)) {
-            return res.status(400).render('check-in-comfort', {
-                resource: null,
-                error: 'Choose what would help and what kind of message you’d like.',
-            });
-        }
-
-        const resource = await findComfortResource(topic, resourceType);
-
-        return res.render('check-in-comfort', {
-            resource,
-            error: resource ? null : 'There’s no message available yet.',
+    if (!topics.includes(topic) || !types.includes(resourceType)) {
+        return res.status(400).render('check-in-comfort', {
+            resource: null,
+            error: 'Choose what would help and what kind of message you’d like.',
         });
     }
+
+    const resource = await findComfortResource(topic, resourceType);
+
+    if (!resource) {
+        return res.render('check-in-comfort', {
+            resource: null,
+            error: 'There’s no message available yet. Try another option.',
+        });
+    }
+
+    return res.render('comfort-result', { resource });
+}
 
     return { showCheckIn, submitCheckIn, showComfort, submitComfort };
 }

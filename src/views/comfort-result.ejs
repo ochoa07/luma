@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'A little comfort | Luma'
+    }) %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <main class="welcome-screen comfort-result-screen">
+        <section
+            class="comfort-result-content"
+            aria-labelledby="comfort-heading"
+        >
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
+            <h1 id="comfort-heading">A little comfort for you.</h1>
+            <p class="comfort-result-intro">
+                Take your time with these words.
+            </p>
+
+            <article
+                class="comfort-result"
+                aria-labelledby="resource-title"
+            >
+                <p class="comfort-meta">
+                    <%= resource.resource_type %> · <%= resource.topic %>
+                </p>
+
+                <h2 id="resource-title"><%= resource.title %></h2>
+
+                <p class="comfort-message"><%= resource.message %></p>
+
+                <% if (resource.author || resource.source) { %>
+                    <p class="resource-attribution">
+                        <%= resource.author || '' %>
+                        <%= resource.author && resource.source ? ' · ' : '' %>
+                        <%= resource.source || '' %>
+                    </p>
+                <% } %>
+
+                <% if (
+                    resource.source_url &&
+                    /^https?:\/\//i.test(resource.source_url)
+                ) { %>
+                    <p class="resource-source">
+                        <a
+                            href="<%= resource.source_url %>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Read the original source ↗
+                        </a>
+                    </p>
+                <% } %>
+
+                <form
+                    class="signup-form"
+                    action="/resources/<%= resource.id %>/save"
+                    method="post"
+                >
+                    <button type="submit">Save message</button>
+                </form>
+            </article>
+
+            <div class="comfort-result-links">
+                <a href="/check-in/comfort">Choose something else</a>
+                <a href="/">Back home</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

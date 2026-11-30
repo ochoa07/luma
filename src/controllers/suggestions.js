@@ -3,14 +3,21 @@ import {
     createSuggestion,
     findEditableSuggestion,
     resubmitSuggestion,
+    deleteSuggestionByUser,
 } from '../models/suggestions.js';
 
 export function createSuggestionsController({ topics, types }) {
     function readSuggestion(body) {
         return {
-            title: typeof body?.title === 'string' ? body.title.trim() : '',
-            message: typeof body?.message === 'string' ? body.message.trim() : '',
-            topic: typeof body?.topic === 'string' ? body.topic : '',
+            title: typeof body?.title === 'string'
+                ? body.title.trim()
+                : '',
+            message: typeof body?.message === 'string'
+                ? body.message.trim()
+                : '',
+            topic: typeof body?.topic === 'string'
+                ? body.topic
+                : '',
             resource_type: typeof body?.resourceType === 'string'
                 ? body.resourceType
                 : '',
@@ -29,11 +36,14 @@ export function createSuggestionsController({ topics, types }) {
     }
 
     function isValidId(value) {
-        return /^[1-9]\d*$/.test(value) && Number(value) <= 2147483647;
+        return /^[1-9]\d*$/.test(value) &&
+            Number(value) <= 2147483647;
     }
 
     async function showSuggestions(req, res) {
-        const suggestions = await listSuggestionsByUser(req.session.userId);
+        const suggestions = await listSuggestionsByUser(
+            req.session.userId
+        );
 
         return res.render('suggestions', {
             suggestions,
@@ -88,6 +98,7 @@ export function createSuggestionsController({ topics, types }) {
         }
 
         const id = Number(req.params.id);
+
         const existingSuggestion = await findEditableSuggestion(
             id,
             req.session.userId
@@ -97,7 +108,10 @@ export function createSuggestionsController({ topics, types }) {
             return res.status(404).render('404');
         }
 
-        const suggestion = { ...readSuggestion(req.body), id };
+        const suggestion = {
+            ...readSuggestion(req.body),
+            id,
+        };
 
         if (!isValidSuggestion(suggestion)) {
             return res.status(400).render('suggestion-edit', {
@@ -128,10 +142,28 @@ export function createSuggestionsController({ topics, types }) {
         return res.redirect(303, '/suggestions');
     }
 
+    async function deleteSuggestion(req, res) {
+        if (!isValidId(req.params.id)) {
+            return res.status(404).render('404');
+        }
+
+        const deleted = await deleteSuggestionByUser(
+            Number(req.params.id),
+            req.session.userId
+        );
+
+        if (!deleted) {
+            return res.status(404).render('404');
+        }
+
+        return res.redirect(303, '/suggestions');
+    }
+
     return {
         showSuggestions,
         submitSuggestion,
         showEditSuggestion,
         submitSuggestionEdit,
+        deleteSuggestion,
     };
 }

@@ -5,9 +5,8 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen signup-screen">
         <section class="signup" aria-labelledby="signup-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
@@ -15,8 +14,8 @@
             </div>
 
             <% if (accountCreated) { %>
-                <h1 id="signup-title">Your account is ready.</h1>
-                <p role="status">Sign in to get started.</p>
+                <h1 id="signup-title">You’re all set.</h1>
+                <p role="status">Your account is ready. Sign in to get started.</p>
 
                 <div class="welcome-actions">
                     <a
@@ -28,7 +27,7 @@
                 </div>
             <% } else { %>
                 <h1 id="signup-title">Create your account.</h1>
-                <p>Let’s start with your first name.</p>
+                <p class="signup-intro">A little space to pause and reflect.</p>
 
                 <% if (error) { %>
                     <p role="alert"><%= error %></p>
@@ -39,6 +38,7 @@
                     <input
                         id="first-name"
                         name="firstName"
+                        type="text"
                         autocomplete="given-name"
                         maxlength="80"
                         required
@@ -61,15 +61,19 @@
                         type="password"
                         autocomplete="new-password"
                         minlength="8"
+                        aria-describedby="password-hint"
                         required
                     >
+                    <small id="password-hint" class="password-hint">
+                        Use at least 8 characters.
+                    </small>
 
                     <button type="submit">Create account</button>
                 </form>
 
-                <p>
+                <p class="signup-footer">
                     Already have an account?
-                    <a href="/signin">Sign in</a>
+                    <a class="auth-link" href="/signin">Sign in</a>
                 </p>
             <% } %>
         </section>

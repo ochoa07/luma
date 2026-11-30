@@ -5,47 +5,98 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen checkin-screen">
         <section class="signup" aria-labelledby="check-in-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1 id="check-in-title">How are you feeling today?</h1>
-            <p>You can write a little, or choose a feeling below.</p>
+            <h1 id="check-in-title">What’s your day feeling like?</h1>
+            <p class="checkin-intro">
+                You can feel more than one thing. Pick what fits.
+            </p>
 
             <% if (error) { %>
                 <p role="alert"><%= error %></p>
             <% } %>
 
-            <form class="signup-form check-in-form" action="/check-in" method="post">
-                <label for="reflection">What’s on your mind?</label>
-                <textarea
-                    id="reflection"
-                    name="reflection"
-                    rows="4"
-                    maxlength="500"
-                    placeholder="Write a little about how you’re feeling…"
-                ></textarea>
-
+            <form
+                class="signup-form check-in-form"
+                action="/check-in"
+                method="post"
+            >
                 <fieldset class="feeling-group">
-                    <legend>You can pick more than one.</legend>
+                    <legend>How are you feeling?</legend>
 
                     <div class="feeling-grid">
-                        <% feelings.forEach((feeling) => { %>
-                            <label class="feeling-option">
-                                <input type="checkbox" name="feelings" value="<%= feeling %>">
-                                <span><%= feeling %></span>
+                        <%
+                            const symbols = {
+                                stressed: '〰',
+                                sad: '☂',
+                                lonely: '☾',
+                                hopeful: '✦',
+                                grateful: '♡',
+                                'not sure': '…'
+                            };
+                        %>
+
+                        <% feelings.forEach((feeling, index) => { %>
+                            <label
+                                class="feeling-option"
+                                style="--feeling-hue: <%= 210 + (index % 6) * 18 %>"
+                            >
+                                <input
+                                    type="checkbox"
+                                    name="feelings"
+                                    value="<%= feeling %>"
+                                >
+
+                                <span class="feeling-card">
+                                    <span class="feeling-symbol" aria-hidden="true">
+                                        <%= symbols[feeling.toLowerCase()] || '✧' %>
+                                    </span>
+
+                                    <span class="feeling-name">
+                                        <%= feeling %>
+                                    </span>
+
+                                    <span class="feeling-check" aria-hidden="true">
+                                        ✓
+                                    </span>
+                                </span>
                             </label>
                         <% }); %>
                     </div>
                 </fieldset>
 
-                <button type="submit" name="action" value="continue">Continue</button>
-                <button class="check-in-skip" type="submit" name="action" value="skip" formnovalidate>
+                <div class="checkin-writing">
+                    <label for="reflection">
+                        Want to tell a little more?
+                        <span class="optional-label">(optional)</span>
+                    </label>
+
+                    <textarea
+                        id="reflection"
+                        name="reflection"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="No perfect words needed. Start wherever you are…"
+                    ></textarea>
+                </div>
+
+                <button type="submit" name="action" value="continue">
+                    Continue
+                </button>
+
+                <button
+                    class="check-in-skip"
+                    type="submit"
+                    name="action"
+                    value="skip"
+                    formnovalidate
+                >
                     Skip for now
                 </button>
             </form>

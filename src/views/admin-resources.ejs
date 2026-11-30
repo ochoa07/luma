@@ -1,76 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Manage resources | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Manage resources | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <section class="resource-manager" aria-labelledby="page-title">
+    <main class="welcome-screen resources-screen">
+        <section class="resources-content" aria-labelledby="page-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
             <h1 id="page-title">Manage resources</h1>
 
-            <div class="welcome-actions">
-                <a
-                    class="welcome-link welcome-link--primary"
-                    href="/admin/resources/new"
-                >
-                    Add a resource
-                </a>
+            <p class="resources-intro">
+                Keep Luma’s collection thoughtful and encouraging.
+            </p>
 
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin"
-                >
-                    Back to dashboard
+            <div class="resources-toolbar">
+                <a class="resources-add" href="/admin/resources/new">
+                    + Add a resource
                 </a>
             </div>
 
             <% if (resources.length === 0) { %>
-                <p>No resources yet. Add a message to get started.</p>
+                <div class="resources-empty">
+                    <span aria-hidden="true">✧</span>
+                    <h2>A little comfort starts here.</h2>
+                    <p>Add your first resource to begin the collection.</p>
+                </div>
             <% } else { %>
-                <div class="resource-list">
+                <div class="resources-list">
                     <% resources.forEach((resource) => { %>
-                        <article class="resource-card">
-                            <h2><%= resource.title %></h2>
+                        <article
+                            class="resources-card"
+                            aria-labelledby="resource-title-<%= resource.id %>"
+                        >
+                            <div class="resources-badges">
+                                <span class="resources-type">
+                                    <%= resource.resource_type %>
+                                </span>
 
-                            <p class="resource-meta">
-                                <%= resource.resource_type %>
-                                · <%= resource.topic %>
-                                · <%= resource.is_published ? 'Published' : 'Draft' %>
+                                <span
+                                    class="resources-status <%= resource.is_published
+                                        ? 'resources-status--published'
+                                        : 'resources-status--draft' %>"
+                                >
+                                    <%= resource.is_published ? 'Published' : 'Draft' %>
+                                </span>
+                            </div>
+
+                            <h2 id="resource-title-<%= resource.id %>">
+                                <%= resource.title %>
+                            </h2>
+
+                            <p class="resources-topic">
+                                Topic: <%= resource.topic %>
                             </p>
 
-                            <p class="resource-message"><%= resource.message %></p>
+                            <p class="resources-message"><%= resource.message %></p>
 
-                            <a
-                                class="welcome-link welcome-link--secondary"
-                                href="/admin/resources/<%= resource.id %>/edit"
-                            >
-                                Edit resource
-                            </a>
-
-                            <details class="resource-delete">
-                                <summary>Delete resource</summary>
-
-                                <p>
-                                    This permanently deletes the resource
-                                    and removes it from members’ saved messages.
+                            <% if (resource.author || resource.source) { %>
+                                <p class="resource-attribution">
+                                    <%= resource.author || '' %>
+                                    <%= resource.author && resource.source ? ' · ' : '' %>
+                                    <%= resource.source || '' %>
                                 </p>
+                            <% } %>
 
-                                <form
-                                    action="/admin/resources/<%= resource.id %>/delete"
-                                    method="post"
+                            <% if (
+                                resource.source_url &&
+                                /^https?:\/\//i.test(resource.source_url)
+                            ) { %>
+                                <p class="resource-source">
+                                    <a
+                                        href="<%= resource.source_url %>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Read the original source ↗
+                                    </a>
+                                </p>
+                            <% } %>
+
+                            <div class="resources-actions">
+                                <a
+                                    class="resources-edit"
+                                    href="/admin/resources/<%= resource.id %>/edit"
                                 >
-                                    <button class="danger-button" type="submit">
-                                        Permanently delete
-                                    </button>
-                                </form>
-                            </details>
+                                    Edit resource
+                                </a>
+
+                                <details class="resources-delete">
+                                    <summary>Delete resource</summary>
+
+                                    <div class="resources-delete-confirmation">
+                                        <p>
+                                            This permanently deletes the resource
+                                            and removes it from members’ saved messages.
+                                        </p>
+
+                                        <form
+                                            action="/admin/resources/<%= resource.id %>/delete"
+                                            method="post"
+                                        >
+                                            <button
+                                                class="resources-delete-button"
+                                                type="submit"
+                                            >
+                                                Permanently delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </details>
+                            </div>
                         </article>
                     <% }); %>
                 </div>
             <% } %>
+
+            <p class="resources-back">
+                <a href="/admin">← Back to dashboard</a>
+            </p>
         </section>
     </main>
 </body>

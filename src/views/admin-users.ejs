@@ -7,75 +7,90 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <section class="resource-manager" aria-labelledby="page-title">
-            <h1 id="page-title">Manage users</h1>
-
-            <div class="welcome-actions">
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin"
-                >
-                    Back to dashboard
-                </a>
+    <main class="welcome-screen users-screen">
+        <section class="users-content" aria-labelledby="page-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
             </div>
 
+            <h1 id="page-title">Manage users</h1>
+            <p class="users-intro">
+                View accounts and manage how each person can help in Luma.
+            </p>
+
             <% if (error) { %>
-                <p class="resource-form-error" role="alert">
+                <p class="users-error" role="alert">
                     <%= error %>
                 </p>
             <% } %>
 
             <% if (users.length === 0) { %>
-                <p>No accounts found.</p>
+                <div class="users-empty">
+                    <h2>No accounts found.</h2>
+                    <p>Accounts will appear here when people join Luma.</p>
+                </div>
             <% } else { %>
-                <div class="resource-list">
+                <div class="users-list">
                     <% users.forEach((user) => { %>
-                        <article class="resource-card">
-                            <h2><%= user.first_name %></h2>
-                            <p><%= user.email %></p>
+                        <%
+                            const roleTone = ['member', 'contributor', 'admin']
+                                .includes(user.role)
+                                ? user.role
+                                : 'member';
+                        %>
 
-                            <p class="resource-meta">
-                                Current role: <%= user.role %>
-                            </p>
+                        <article
+                            class="users-card"
+                            aria-labelledby="user-name-<%= user.id %>"
+                        >
+                            <span class="users-badge users-badge--<%= roleTone %>">
+                                <%= user.role %>
+                            </span>
+
+                            <h2 id="user-name-<%= user.id %>">
+                                <%= user.first_name %>
+                            </h2>
+
+                            <p class="users-email"><%= user.email %></p>
 
                             <form
-                                class="resource-form"
+                                class="users-role-form"
                                 action="/admin/users/<%= user.id %>/role"
                                 method="post"
                             >
                                 <label for="role-<%= user.id %>">
-                                    Role for <%= user.email %>
+                                    Role for <%= user.first_name %>
                                 </label>
 
-                                <select
-                                    id="role-<%= user.id %>"
-                                    name="role"
-                                    required
-                                >
-                                    <% roles.forEach((role) => { %>
-                                        <option
-                                            value="<%= role %>"
-                                            <%= user.role === role ? 'selected' : '' %>
-                                        >
-                                            <%= role %>
-                                        </option>
-                                    <% }); %>
-                                </select>
+                                <div class="users-role-controls">
+                                    <select
+                                        id="role-<%= user.id %>"
+                                        name="role"
+                                        required
+                                    >
+                                        <% roles.forEach((role) => { %>
+                                            <option
+                                                value="<%= role %>"
+                                                <%= user.role === role ? 'selected' : '' %>
+                                            >
+                                                <%= role.charAt(0).toUpperCase() + role.slice(1) %>
+                                            </option>
+                                        <% }); %>
+                                    </select>
 
-                                <button
-                                    class="welcome-link welcome-link--primary"
-                                    type="submit"
-                                >
-                                    Save role
-                                </button>
+                                    <button type="submit">Save role</button>
+                                </div>
                             </form>
                         </article>
                     <% }); %>
                 </div>
             <% } %>
+
+            <p class="users-back">
+                <a href="/admin">← Back to dashboard</a>
+            </p>
         </section>
     </main>
 </body>

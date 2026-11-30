@@ -10,6 +10,7 @@ export default function createSuggestionsRouter(options) {
         submitSuggestion,
         showEditSuggestion,
         submitSuggestionEdit,
+        deleteSuggestion,
     } = createSuggestionsController(options);
 
     router.use(requireSignIn);
@@ -18,6 +19,7 @@ export default function createSuggestionsRouter(options) {
     router.post('/', submitSuggestion);
     router.get('/:id/edit', showEditSuggestion);
     router.post('/:id/edit', submitSuggestionEdit);
+    router.post('/:id/delete', deleteSuggestion);
 
     return router;
 }

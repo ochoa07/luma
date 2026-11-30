@@ -5,24 +5,78 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen saved-screen">
         <section class="signup" aria-labelledby="saved-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
             <h1 id="saved-title">Saved messages</h1>
-            <p>Come back to the messages that helped you.</p>
+            <p class="saved-intro">
+                Keep the words you want to come back to.
+            </p>
 
             <% if (resources.length === 0) { %>
-                <p>When you save a message, it’ll show up here.</p>
+                <div class="saved-empty">
+                    <span class="saved-empty-symbol" aria-hidden="true">♡</span>
+                    <h2>Your collection starts here.</h2>
+                    <p>
+                        When a message means something to you,
+                        save it and you’ll find it here.
+                    </p>
+                    <a
+                        class="saved-primary"
+                        href="/check-in/comfort"
+                    >
+                        Find a little comfort
+                    </a>
+                </div>
             <% } else { %>
-                <ul class="journal-entries" role="list">
+                <ul class="saved-list" role="list">
                     <% resources.forEach((resource) => { %>
-                        <li class="journal-entry">
-                            <small><%= resource.resource_type %></small>
+                        <li class="saved-card">
+                            <span class="saved-badge">
+                                <%= resource.resource_type %>
+                            </span>
+
                             <h2><%= resource.title %></h2>
-                            <p class="journal-entry-text"><%= resource.message %></p>
-                            <form action="/resources/<%= resource.id %>/unsave" method="post">
-                                <button class="welcome-link welcome-link--secondary" type="submit">
+
+                            <p class="saved-message"><%= resource.message %></p>
+
+                            <% if (resource.author || resource.source) { %>
+                                <p class="resource-attribution">
+                                    <%= resource.author || '' %>
+                                    <%= resource.author && resource.source ? ' · ' : '' %>
+                                    <%= resource.source || '' %>
+                                </p>
+                            <% } %>
+
+                            <% if (
+                                resource.source_url &&
+                                /^https?:\/\//i.test(resource.source_url)
+                            ) { %>
+                                <p class="resource-source">
+                                    <a
+                                        href="<%= resource.source_url %>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Read the original source ↗
+                                    </a>
+                                </p>
+                            <% } %>
+
+                            <form
+                                action="/resources/<%= resource.id %>/unsave"
+                                method="post"
+                            >
+                                <button
+                                    class="saved-remove"
+                                    type="submit"
+                                    aria-label="Remove <%= resource.title %> from saved"
+                                >
                                     Remove from saved
                                 </button>
                             </form>
@@ -31,8 +85,8 @@
                 </ul>
             <% } %>
 
-            <div class="welcome-actions">
-                <a class="welcome-link welcome-link--secondary" href="/">Back home</a>
+            <div class="saved-actions">
+                <a class="saved-primary" href="/">Back home</a>
             </div>
         </section>
     </main>

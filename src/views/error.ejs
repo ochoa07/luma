@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Something went wrong | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Something needs attention | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <div class="welcome">
+    <main class="welcome-screen fallback-screen">
+        <section class="fallback-content" aria-labelledby="page-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1>Something went wrong.</h1>
-            <p><%= message %></p>
+            <div class="fallback-card">
+                <span class="fallback-badge">
+                    Something needs attention
+                </span>
 
-            <div class="welcome-actions">
-                <a class="welcome-link welcome-link--primary" href="/">
+                <h1 id="page-title">Let’s take a moment.</h1>
+
+                <p role="alert"><%= message %></p>
+
+                <a class="fallback-home" href="/">
                     Back to Luma
                 </a>
             </div>
-        </div>
+        </section>
     </main>
 </body>
 </html>

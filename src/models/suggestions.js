@@ -172,3 +172,45 @@ export async function publishSuggestion(suggestionId, adminId) {
 
     return rowCount > 0;
 }
+
+export async function deleteSuggestionByUser(suggestionId, userId) {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // Check ownership and lock the suggestion during deletion.
+        const { rows } = await client.query(
+            `SELECT id
+             FROM resource_suggestions
+             WHERE id = $1 AND user_id = $2
+             FOR UPDATE`,
+            [suggestionId, userId]
+        );
+
+        if (rows.length === 0) {
+            await client.query('ROLLBACK');
+            return false;
+        }
+
+        await client.query(
+            `DELETE FROM suggestion_status_history
+             WHERE suggestion_id = $1`,
+            [suggestionId]
+        );
+
+        await client.query(
+            `DELETE FROM resource_suggestions
+             WHERE id = $1 AND user_id = $2`,
+            [suggestionId, userId]
+        );
+
+        await client.query('COMMIT');
+        return true;
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
+}

@@ -5,88 +5,189 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen suggestions-screen">
         <section class="signup" aria-labelledby="suggestion-title">
-            <h1 id="suggestion-title">Suggest a resource</h1>
-            <p>Share a message that helped you.</p>
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
+            <h1 id="suggestion-title">Share a little comfort.</h1>
+            <p class="suggestions-intro">
+                Know some words that helped you? Share them here.
+            </p>
 
             <% if (invalid) { %>
-                <p role="alert">Check that all fields are filled in and within the limits.</p>
+                <p role="alert">
+                    Check that all fields are filled in and within the limits.
+                </p>
             <% } %>
 
-            <form class="signup-form check-in-form" action="/suggestions" method="post">
-                <label for="title">Title</label>
-                <input id="title" name="title" maxlength="150" required>
+            <div class="suggestion-form-card">
+                <span class="suggestion-badge">Suggest a resource</span>
 
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4"
-                    maxlength="1000" required></textarea>
+                <form
+                    class="signup-form check-in-form"
+                    action="/suggestions"
+                    method="post"
+                >
+                    <label for="title">Title</label>
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        maxlength="150"
+                        required
+                    >
 
-                <label for="topic">Topic</label>
-                <select id="topic" name="topic" required>
-                    <option value="">Choose a topic</option>
-                    <% topics.forEach((topic) => { %>
-                        <option value="<%= topic %>"><%= topic %></option>
-                    <% }); %>
-                </select>
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Share the words you want someone else to hear…"
+                        required
+                    ></textarea>
 
-                <label for="resource-type">Message type</label>
-                <select id="resource-type" name="resourceType" required>
-                    <option value="">Choose a type</option>
-                    <% types.forEach((type) => { %>
-                        <option value="<%= type %>"><%= type %></option>
-                    <% }); %>
-                </select>
+                    <div class="suggestion-selects">
+                        <div>
+                            <label for="topic">Topic</label>
+                            <select id="topic" name="topic" required>
+                                <option value="">Choose a topic</option>
+                                <% topics.forEach((topic) => { %>
+                                    <option value="<%= topic %>">
+                                        <%= topic %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
 
-                <button type="submit">Send suggestion</button>
-            </form>
+                        <div>
+                            <label for="resource-type">Message type</label>
+                            <select
+                                id="resource-type"
+                                name="resourceType"
+                                required
+                            >
+                                <option value="">Choose a type</option>
+                                <% types.forEach((type) => { %>
+                                    <option value="<%= type %>">
+                                        <%= type %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
+                    </div>
 
-            <h2>My suggestions</h2>
+                    <button class="suggestion-send" type="submit">
+                        Send suggestion
+                    </button>
+                </form>
+            </div>
 
-            <% if (suggestions.length === 0) { %>
-                <p>Your suggestions will show up here.</p>
-            <% } else { %>
-                <ul class="journal-entries" role="list">
-                    <% suggestions.forEach((suggestion) => { %>
-                        <li class="journal-entry">
-                            <p class="journal-entry-text"><%= suggestion.title %></p>
-                            <small style="text-transform: capitalize"><%= suggestion.status.replaceAll('_', ' ') %></small>
-                            <% if (suggestion.status === 'needs_changes') { %>
-                                <a
-                                    class="welcome-link welcome-link--secondary"
-                                    href="/suggestions/<%= suggestion.id %>/edit"
+            <section
+                class="suggestions-history"
+                aria-labelledby="my-suggestions-title"
+            >
+                <h2 id="my-suggestions-title">My suggestions</h2>
+
+                <% if (suggestions.length === 0) { %>
+                    <div class="suggestions-empty">
+                        <span aria-hidden="true">✧</span>
+                        <h3>A little comfort can go a long way.</h3>
+                        <p>Your suggestions will show up here.</p>
+                    </div>
+                <% } else { %>
+                    <ul class="suggestions-list" role="list">
+                        <% suggestions.forEach((suggestion) => { %>
+                            <%
+                                const statusTone =
+                                    suggestion.status === 'approved'
+                                        ? 'approved'
+                                        : suggestion.status === 'needs_changes'
+                                            ? 'changes'
+                                            : 'default';
+                            %>
+
+                            <li class="suggestion-card">
+                                <span
+                                    class="suggestion-status suggestion-status--<%= statusTone %>"
                                 >
-                                    Update suggestion
-                                </a>
-                            <% } %>
-                            <details class="journal-action">
-                                <summary>View history</summary>
+                                    <%= suggestion.status.replaceAll('_', ' ') %>
+                                </span>
 
-                                <% if (suggestion.history.length === 0) { %>
-                                    <p>No history yet.</p>
-                                <% } else { %>
-                                    <ol>
-                                        <% suggestion.history.forEach((event) => { %>
-                                            <li>
-                                                <strong><%= event.status.replaceAll('_', ' ') %></strong>
-                                                <span>· <%= new Date(event.createdAt).toLocaleDateString('en-US', {
-                                                    timeZone: 'America/Denver'
-                                                }) %></span>
+                                <h3><%= suggestion.title %></h3>
 
-                                                <% if (event.feedback) { %>
-                                                    <p><%= event.feedback %></p>
-                                                <% } %>
-                                            </li>
-                                        <% }); %>
-                                    </ol>
-                                <% } %>
-                            </details>
-                        </li>
-                    <% }); %>
-                </ul>
-            <% } %>
+                                <div class="suggestion-actions">
+                                    <% if (suggestion.status === 'needs_changes') { %>
+                                        <a
+                                            class="suggestion-update"
+                                            href="/suggestions/<%= suggestion.id %>/edit"
+                                        >
+                                            Update suggestion
+                                        </a>
+                                    <% } %>
+
+                                    <details class="suggestion-history">
+                                        <summary>View history</summary>
+
+                                        <% if (suggestion.history.length === 0) { %>
+                                            <p>No history yet.</p>
+                                        <% } else { %>
+                                            <ol>
+                                                <% suggestion.history.forEach((event) => { %>
+                                                    <li>
+                                                        <strong class="suggestion-event-status">
+                                                            <%= event.status.replaceAll('_', ' ') %>
+                                                        </strong>
+
+                                                        <span class="suggestion-event-date">
+                                                            · <%= new Date(event.createdAt).toLocaleDateString('en-US', {
+                                                                timeZone: 'America/Denver'
+                                                            }) %>
+                                                        </span>
+
+                                                        <% if (event.feedback) { %>
+                                                            <p><%= event.feedback %></p>
+                                                        <% } %>
+                                                    </li>
+                                                <% }); %>
+                                            </ol>
+                                        <% } %>
+                                    </details>
+
+                                    <details class="suggestion-delete">
+                                        <summary>Delete</summary>
+
+                                        <form
+                                            action="/suggestions/<%= suggestion.id %>/delete"
+                                            method="post"
+                                        >
+                                            <p>
+                                                Delete this suggestion and its history?
+                                                This cannot be undone.
+                                            </p>
+
+                                            <button
+                                                class="suggestion-delete-button"
+                                                type="submit"
+                                            >
+                                                Yes, delete suggestion
+                                            </button>
+                                        </form>
+                                    </details>
+                                </div>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+            </section>
+
+            <p class="suggestions-home">
+                <a href="/">← Back home</a>
+            </p>
         </section>
     </main>
 </body>

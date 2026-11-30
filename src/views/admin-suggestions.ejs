@@ -7,58 +7,77 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <section class="resource-manager" aria-labelledby="page-title">
-            <h1 id="page-title">Approved suggestions</h1>
-
-            <div class="welcome-actions">
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin"
-                >
-                    Back to dashboard
-                </a>
-
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/review/suggestions"
-                >
-                    Review suggestions
-                </a>
+    <main class="welcome-screen publish-screen">
+        <section class="publish-content" aria-labelledby="page-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
             </div>
 
-            <% if (suggestions.length === 0) { %>
-                <p>No approved suggestions are waiting to be published.</p>
-            <% } else { %>
-                <div class="resource-list">
-                    <% suggestions.forEach((suggestion) => { %>
-                        <article class="resource-card">
-                            <h2><%= suggestion.title %></h2>
+            <h1 id="page-title">Approved suggestions</h1>
+            <p class="publish-intro">
+                A little comfort, ready to share.
+            </p>
 
-                            <p class="resource-meta">
-                                <%= suggestion.resource_type %>
-                                · <%= suggestion.topic %>
+            <% if (suggestions.length === 0) { %>
+                <div class="publish-empty">
+                    <span class="publish-empty-symbol" aria-hidden="true">✧</span>
+                    <h2>You’re all caught up.</h2>
+                    <p>No approved suggestions are waiting to be published.</p>
+
+                    <a class="publish-review-link" href="/review/suggestions">
+                        Review suggestions
+                    </a>
+                </div>
+            <% } else { %>
+                <div class="publish-list">
+                    <% suggestions.forEach((suggestion) => { %>
+                        <article
+                            class="publish-card"
+                            aria-labelledby="suggestion-title-<%= suggestion.id %>"
+                        >
+                            <div class="publish-badges">
+                                <span class="publish-type">
+                                    <%= suggestion.resource_type %>
+                                </span>
+                                <span class="publish-approved">Approved</span>
+                            </div>
+
+                            <h2 id="suggestion-title-<%= suggestion.id %>">
+                                <%= suggestion.title %>
+                            </h2>
+
+                            <p class="publish-topic">
+                                Topic: <%= suggestion.topic %>
                             </p>
 
-                            <p class="resource-message"><%= suggestion.message %></p>
+                            <p class="publish-message"><%= suggestion.message %></p>
+
+                            <p class="publish-note">
+                                Publishing makes this message available to members.
+                            </p>
 
                             <form
                                 action="/admin/suggestions/<%= suggestion.id %>/publish"
                                 method="post"
                             >
-                                <button
-                                    class="welcome-link welcome-link--primary"
-                                    type="submit"
-                                >
+                                <button class="publish-button" type="submit">
                                     Publish resource
                                 </button>
                             </form>
                         </article>
                     <% }); %>
                 </div>
+
+                <p class="publish-review">
+                    <a href="/review/suggestions">Review more suggestions</a>
+                </p>
             <% } %>
+
+            <p class="publish-back">
+                <a href="/admin">← Back to dashboard</a>
+            </p>
         </section>
     </main>
 </body>

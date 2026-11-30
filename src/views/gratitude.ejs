@@ -1,68 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Gratitude journal | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Gratitude journal | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen gratitude-screen">
         <section class="signup" aria-labelledby="gratitude-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1 id="gratitude-title">What’s one thing you’re grateful for?</h1>
-            <p>It can be something small.</p>
+            <h1 id="gratitude-title">What’s something good from today?</h1>
+
+            <p class="gratitude-intro">
+                A person, a moment, or something small. It all counts.
+            </p>
 
             <% if (error) { %>
                 <p role="alert"><%= error %></p>
             <% } %>
 
-            <form class="signup-form check-in-form" action="/gratitude" method="post">
-                <label for="entry">Your entry</label>
-                <textarea id="entry" name="entry" rows="4"
-                    maxlength="500" required></textarea>
-                <button type="submit">Save entry</button>
-            </form>
+            <div class="gratitude-writing">
+                <span class="gratitude-badge">A moment to remember</span>
 
-            <h2>Past entries</h2>
+                <form
+                    class="signup-form check-in-form"
+                    action="/gratitude"
+                    method="post"
+                >
+                    <label for="entry">Your entry</label>
+                    <textarea
+                        id="entry"
+                        name="entry"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Today, I’m grateful for…"
+                        required
+                    ></textarea>
 
-            <% if (entries.length === 0) { %>
-                <p>Your entries will show up here.</p>
-            <% } else { %>
-                <ul class="journal-entries" role="list">
-                    <% entries.forEach((entry) => { %>
-                        <li class="journal-entry">
-                            <p class="journal-entry-text"><%= entry.entry_text %></p>
+                    <button class="gratitude-save" type="submit">
+                        Save entry
+                    </button>
+                </form>
+            </div>
 
-                            <details class="journal-action">
-                                <summary>Edit</summary>
+            <section
+                class="gratitude-history"
+                aria-labelledby="past-entries-title"
+            >
+                <h2 id="past-entries-title">Your past entries</h2>
 
-                                <form class="signup-form check-in-form"
-                                    action="/gratitude/<%= entry.id %>/edit" method="post">
-                                    <label for="entry-<%= entry.id %>">Edit your entry</label>
-                                    <textarea id="entry-<%= entry.id %>" name="entry" rows="3"
-                                        maxlength="500" required><%= entry.entry_text %></textarea>
-                                    <button type="submit">Save changes</button>
-                                </form>
-                            </details>
+                <% if (entries.length === 0) { %>
+                    <div class="gratitude-empty">
+                        <span aria-hidden="true">✧</span>
+                        <h3>Your journal starts here.</h3>
+                        <p>A few words are enough.</p>
+                    </div>
+                <% } else { %>
+                    <ul class="gratitude-list" role="list">
+                        <% entries.forEach((entry) => { %>
+                            <li class="gratitude-card">
+                                <span class="gratitude-badge">
+                                    A little good
+                                </span>
 
-                            <details class="journal-action journal-action--delete">
-                                <summary>Delete</summary>
+                                <p class="gratitude-entry-text"><%= entry.entry_text %></p>
 
-                                <form class="journal-delete-form"
-                                    action="/gratitude/<%= entry.id %>/delete" method="post">
-                                    <p>Delete this entry?</p>
-                                    <button type="submit">Yes, delete entry</button>
-                                </form>
-                            </details>
-                        </li>
-                    <% }); %>
-                </ul>
-            <% } %>
+                                <div class="gratitude-entry-actions">
+                                    <details class="gratitude-edit">
+                                        <summary>Edit</summary>
+
+                                        <form
+                                            class="signup-form check-in-form"
+                                            action="/gratitude/<%= entry.id %>/edit"
+                                            method="post"
+                                        >
+                                            <label for="entry-<%= entry.id %>">
+                                                Edit your entry
+                                            </label>
+
+                                            <textarea
+                                                id="entry-<%= entry.id %>"
+                                                name="entry"
+                                                rows="3"
+                                                maxlength="500"
+                                                required
+                                            ><%= entry.entry_text %></textarea>
+
+                                            <button
+                                                class="gratitude-save"
+                                                type="submit"
+                                            >
+                                                Save changes
+                                            </button>
+                                        </form>
+                                    </details>
+
+                                    <details class="gratitude-delete">
+                                        <summary>Delete</summary>
+
+                                        <form
+                                            class="gratitude-delete-form"
+                                            action="/gratitude/<%= entry.id %>/delete"
+                                            method="post"
+                                        >
+                                            <p>Delete this entry?</p>
+
+                                            <button
+                                                class="gratitude-delete-button"
+                                                type="submit"
+                                            >
+                                                Yes, delete entry
+                                            </button>
+                                        </form>
+                                    </details>
+                                </div>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+            </section>
+
+            <div class="gratitude-home">
+                <a href="/">← Back home</a>
+            </div>
         </section>
     </main>
 </body>

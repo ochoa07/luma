@@ -5,9 +5,8 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
+    <main class="welcome-screen comfort-screen">
         <section class="signup" aria-labelledby="comfort-title">
             <div class="glow-pair" aria-hidden="true">
                 <span class="glow glow-blue"></span>
@@ -15,76 +14,107 @@
             </div>
 
             <h1 id="comfort-title">What would help right now?</h1>
-            <p>You don’t need to have it all figured out.</p>
+
+            <p class="comfort-intro">
+                You don’t need to have it all figured out.
+            </p>
 
             <% if (error) { %>
                 <p role="alert"><%= error %></p>
             <% } %>
 
-            <form class="signup-form check-in-form" action="/check-in/comfort" method="post">
-                <fieldset class="feeling-group">
+            <form
+                class="signup-form check-in-form"
+                action="/check-in/comfort"
+                method="post"
+            >
+                <fieldset class="comfort-group">
                     <legend>What would feel helpful?</legend>
 
-                    <div class="feeling-grid comfort-grid">
-                        <% [
-                            'Peace',
-                            'Hope',
-                            'Strength',
-                            'Feeling loved',
-                            'Direction',
-                            'Just something encouraging'
-                        ].forEach((topic) => { %>
-                            <label class="feeling-option">
+                    <div class="comfort-topics">
+                        <%
+                            const topics = [
+                                { value: 'Peace', symbol: '☾' },
+                                { value: 'Hope', symbol: '✦' },
+                                { value: 'Strength', symbol: '◇' },
+                                { value: 'Feeling loved', symbol: '♡' },
+                                { value: 'Direction', symbol: '↗' },
+                                {
+                                    value: 'Just something encouraging',
+                                    label: 'Something encouraging',
+                                    symbol: '☀'
+                                }
+                            ];
+                        %>
+
+                        <% topics.forEach((topic, index) => { %>
+                            <label
+                                class="comfort-choice"
+                                style="--topic-hue: <%= 210 + index * 18 %>"
+                            >
                                 <input
                                     type="radio"
                                     name="topic"
-                                    value="<%= topic %>"
+                                    value="<%= topic.value %>"
                                     required
                                 >
-                                <span><%= topic %></span>
+
+                                <span class="comfort-card">
+                                    <span
+                                        class="comfort-symbol"
+                                        aria-hidden="true"
+                                    >
+                                        <%= topic.symbol %>
+                                    </span>
+
+                                    <span class="comfort-name">
+                                        <%= topic.label || topic.value %>
+                                    </span>
+
+                                    <span
+                                        class="comfort-check"
+                                        aria-hidden="true"
+                                    >
+                                        ✓
+                                    </span>
+                                </span>
                             </label>
                         <% }); %>
                     </div>
                 </fieldset>
 
-                <fieldset class="feeling-group">
-                    <legend>What would you like?</legend>
+                <fieldset class="comfort-group">
+                    <legend>What would you like to read?</legend>
 
-                    <div class="feeling-grid comfort-grid">
+                    <div class="comfort-types">
                         <% ['Anything', 'Scripture', 'Quote', 'Conference talk']
                             .forEach((type) => { %>
-                            <label class="feeling-option">
+                            <label class="comfort-choice">
                                 <input
                                     type="radio"
                                     name="resourceType"
                                     value="<%= type %>"
                                     <%= type === 'Anything' ? 'checked' : '' %>
                                 >
-                                <span><%= type %></span>
+
+                                <span class="comfort-pill">
+                                    <span
+                                        class="comfort-type-check"
+                                        aria-hidden="true"
+                                    >✓</span>
+                                    <%= type %>
+                                </span>
                             </label>
                         <% }); %>
                     </div>
                 </fieldset>
 
-                <button type="submit">Find something for me</button>
+                <button type="submit">Find a little comfort</button>
             </form>
 
-            <% if (resource) { %>
-                <article aria-labelledby="resource-title">
-                    <p><%= resource.resource_type %> · <%= resource.topic %></p>
-                    <h2 id="resource-title"><%= resource.title %></h2>
-                    <p><%= resource.message %></p>
-                    <form class="signup-form" action="/resources/<%= resource.id %>/save" method="post">
-                        <button type="submit">Save to favorites</button>
-                    </form>
-                </article>
-            <% } %>
-
-            <div class="welcome-actions">
-                <a class="welcome-link welcome-link--secondary" href="/check-in">
-                    Back
-                </a>
-            </div>
+            <p class="comfort-back">
+                <a href="/check-in">← Back to check in</a>
+            </p>
         </section>
     </main>
 </body>

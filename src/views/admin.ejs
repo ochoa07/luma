@@ -1,65 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Admin dashboard | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Admin dashboard | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <div class="welcome">
-            <h1>Admin dashboard</h1>
-            <p>Here’s how Luma is growing.</p>
+    <main class="welcome-screen admin-dashboard-screen">
+        <section class="admin-dashboard-content" aria-labelledby="admin-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
 
-            <dl class="admin-stats">
-                <div class="admin-stat">
+            <h1 id="admin-title">Admin dashboard</h1>
+            <p class="admin-intro">Here’s how Luma is growing.</p>
+
+            <dl class="dashboard-stats">
+                <div class="dashboard-stat dashboard-stat--blue">
                     <dt>Users</dt>
                     <dd><%= counts.users %></dd>
                 </div>
 
-                <div class="admin-stat">
+                <div class="dashboard-stat dashboard-stat--purple">
                     <dt>Resources</dt>
                     <dd><%= counts.resources %></dd>
                 </div>
 
-                <div class="admin-stat">
+                <div class="dashboard-stat dashboard-stat--pink">
                     <dt>Suggestions</dt>
                     <dd><%= counts.suggestions %></dd>
                 </div>
             </dl>
 
-            <div class="welcome-actions">
+            <h2 class="admin-section-title">Manage Luma</h2>
+
+            <div class="dashboard-actions">
                 <a
-                    class="welcome-link welcome-link--primary"
+                    class="dashboard-action dashboard-action--blue"
                     href="/review/suggestions"
                 >
-                    Review suggestions
-                </a>
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin/resources"
-                >
-                    Manage resources
-                </a>
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin/suggestions"
-                >
-                    Publish suggestions
-                </a>
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin/users"
-                >
-                    Manage users
+                    <span class="dashboard-action-title">
+                        Review suggestions
+                    </span>
+                    <span class="dashboard-action-description">
+                        Read submissions and give members feedback.
+                    </span>
+                    <span class="dashboard-action-arrow" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="welcome-link welcome-link--secondary" href="/">
-                    Back home
+                <a
+                    class="dashboard-action dashboard-action--purple"
+                    href="/admin/resources"
+                >
+                    <span class="dashboard-action-title">
+                        Manage resources
+                    </span>
+                    <span class="dashboard-action-description">
+                        Keep Luma’s collection of messages up to date.
+                    </span>
+                    <span class="dashboard-action-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                    class="dashboard-action dashboard-action--pink"
+                    href="/admin/suggestions"
+                >
+                    <span class="dashboard-action-title">
+                        Publish suggestions
+                    </span>
+                    <span class="dashboard-action-description">
+                        Share approved suggestions with Luma’s members.
+                    </span>
+                    <span class="dashboard-action-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                    class="dashboard-action dashboard-action--blue"
+                    href="/admin/users"
+                >
+                    <span class="dashboard-action-title">
+                        Manage users
+                    </span>
+                    <span class="dashboard-action-description">
+                        View accounts and manage user roles.
+                    </span>
+                    <span class="dashboard-action-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
-        </div>
+
+            <p class="admin-home">
+                <a href="/">← Back home</a>
+            </p>
+        </section>
     </main>
 </body>
 </html>

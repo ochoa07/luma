@@ -17,26 +17,74 @@ export function createAdminResourcesController({ topics, types }) {
     }
 
     function readResource(body) {
+        const text = (value) =>
+            typeof value === 'string' ? value.trim() : '';
+
         return {
-            title: typeof body?.title === 'string' ? body.title.trim() : '',
-            message: typeof body?.message === 'string' ? body.message.trim() : '',
-            topic: typeof body?.topic === 'string' ? body.topic : '',
-            resource_type: typeof body?.resourceType === 'string'
-                ? body.resourceType
-                : '',
+            title: text(body?.title),
+            message: text(body?.message),
+            topic: text(body?.topic),
+            resource_type: text(body?.resourceType),
+            author: text(body?.author),
+            source: text(body?.source),
+            source_url: text(body?.sourceUrl),
             is_published: body?.isPublished === 'on',
         };
     }
 
-    function isValidResource(resource) {
-        return (
-            resource.title.length > 0 &&
-            resource.title.length <= 150 &&
-            resource.message.length > 0 &&
-            resource.message.length <= 1000 &&
-            topics.includes(resource.topic) &&
-            types.includes(resource.resource_type)
-        );
+    function isValidSourceUrl(value) {
+        if (!value) return true;
+
+        try {
+            const url = new URL(value);
+
+            return (
+                ['https:', 'http:'].includes(url.protocol) &&
+                !url.username &&
+                !url.password
+            );
+        } catch {
+            return false;
+        }
+    }
+
+    function validationError(resource) {
+        if (
+            !resource.title ||
+            resource.title.length > 150 ||
+            !resource.message ||
+            resource.message.length > 1000 ||
+            !topics.includes(resource.topic) ||
+            !types.includes(resource.resource_type)
+        ) {
+            return 'Enter a title of 1–150 characters, a message of 1–1,000 characters, and choose a topic and resource type.';
+        }
+
+        if (resource.author.length > 150 || resource.source.length > 250) {
+            return 'Keep the author to 150 characters and the source to 250 characters or fewer.';
+        }
+
+        if (
+            resource.source_url.length > 2000 ||
+            !isValidSourceUrl(resource.source_url)
+        ) {
+            return 'Enter a valid source URL starting with https:// or http://, with no more than 2,000 characters.';
+        }
+
+        return null;
+    }
+
+    function modelValues(resource) {
+        return {
+            title: resource.title,
+            message: resource.message,
+            topic: resource.topic,
+            resourceType: resource.resource_type,
+            isPublished: resource.is_published,
+            author: resource.author || null,
+            source: resource.source || null,
+            sourceUrl: resource.source_url || null,
+        };
     }
 
     function isValidId(value) {
@@ -49,7 +97,6 @@ export function createAdminResourcesController({ topics, types }) {
 
     async function showResources(req, res) {
         const resources = await listAllResources();
-
         return res.render('admin-resources', { resources });
     }
 
@@ -60,6 +107,9 @@ export function createAdminResourcesController({ topics, types }) {
                 message: '',
                 topic: '',
                 resource_type: '',
+                author: '',
+                source: '',
+                source_url: '',
                 is_published: false,
             },
         });
@@ -67,23 +117,13 @@ export function createAdminResourcesController({ topics, types }) {
 
     async function submitResource(req, res) {
         const resource = readResource(req.body);
+        const error = validationError(resource);
 
-        if (!isValidResource(resource)) {
-            return renderForm(res, {
-                resource,
-                error: 'Enter a title of 1–150 characters, a message of 1–1,000 characters, and choose a topic and resource type.',
-                status: 400,
-            });
+        if (error) {
+            return renderForm(res, { resource, error, status: 400 });
         }
 
-        await createResource({
-            title: resource.title,
-            message: resource.message,
-            topic: resource.topic,
-            resourceType: resource.resource_type,
-            isPublished: resource.is_published,
-        });
-
+        await createResource(modelValues(resource));
         return res.redirect(303, '/admin/resources');
     }
 
@@ -114,22 +154,13 @@ export function createAdminResourcesController({ topics, types }) {
         }
 
         const resource = { ...readResource(req.body), id };
+        const error = validationError(resource);
 
-        if (!isValidResource(resource)) {
-            return renderForm(res, {
-                resource,
-                error: 'Enter a title of 1–150 characters, a message of 1–1,000 characters, and choose a topic and resource type.',
-                status: 400,
-            });
+        if (error) {
+            return renderForm(res, { resource, error, status: 400 });
         }
 
-        const updated = await updateResource(id, {
-            title: resource.title,
-            message: resource.message,
-            topic: resource.topic,
-            resourceType: resource.resource_type,
-            isPublished: resource.is_published,
-        });
+        const updated = await updateResource(id, modelValues(resource));
 
         if (!updated) {
             return showNotFound(res);

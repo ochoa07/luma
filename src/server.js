@@ -51,6 +51,11 @@ app.use(session({
     },
 }));
 
+app.use((req, res, next) => {
+    res.locals.currentPath = req.path;
+    next();
+});
+
 app.use(currentUser);
 
 const comfortTopics = [

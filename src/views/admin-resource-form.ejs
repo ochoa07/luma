@@ -7,105 +7,169 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <main class="welcome-screen">
-        <a class="wordmark" href="/">Luma</a>
 
-        <section class="resource-manager" aria-labelledby="page-title">
+    <main class="welcome-screen resource-editor-screen">
+        <section class="resource-editor-content" aria-labelledby="page-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
             <h1 id="page-title">
                 <%= resource.id ? 'Edit resource' : 'Add a resource' %>
             </h1>
 
-            <% if (error) { %>
-                <p id="form-error" class="resource-form-error" role="alert">
-                    <%= error %>
-                </p>
-            <% } %>
+            <p class="resource-editor-intro">
+                <%= resource.id
+                    ? 'Give these words a little care before sharing them.'
+                    : 'Add some words that could brighten someone’s day.' %>
+            </p>
 
-            <form
-                class="resource-form"
-                action="<%= resource.id
-                    ? `/admin/resources/${resource.id}/edit`
-                    : '/admin/resources' %>"
-                method="post"
-                <% if (error) { %>aria-describedby="form-error"<% } %>
-            >
-                <label for="title">Title</label>
-                <input
-                    id="title"
-                    name="title"
-                    type="text"
-                    value="<%= resource.title %>"
-                    maxlength="150"
-                    required
+            <div class="resource-editor-card">
+                <span class="resource-editor-badge">
+                    <%= resource.id ? 'Update the collection' : 'A little comfort to share' %>
+                </span>
+
+                <% if (error) { %>
+                    <p id="form-error" class="resource-editor-error" role="alert">
+                        <%= error %>
+                    </p>
+                <% } %>
+
+                <form
+                    class="resource-editor-form"
+                    action="<%= resource.id
+                        ? `/admin/resources/${resource.id}/edit`
+                        : '/admin/resources' %>"
+                    method="post"
+                    <% if (error) { %>aria-describedby="form-error"<% } %>
                 >
-
-                <label for="message">Message</label>
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="7"
-                    maxlength="1000"
-                    required
-                ><%= resource.message %></textarea>
-
-                <label for="topic">Topic</label>
-                <select id="topic" name="topic" required>
-                    <option value="" disabled
-                        <%= resource.topic === '' ? 'selected' : '' %>>
-                        Choose a topic
-                    </option>
-
-                    <% topics.forEach((topic) => { %>
-                        <option
-                            value="<%= topic %>"
-                            <%= resource.topic === topic ? 'selected' : '' %>
-                        >
-                            <%= topic %>
-                        </option>
-                    <% }); %>
-                </select>
-
-                <label for="resourceType">Resource type</label>
-                <select id="resourceType" name="resourceType" required>
-                    <option value="" disabled
-                        <%= resource.resource_type === '' ? 'selected' : '' %>>
-                        Choose a resource type
-                    </option>
-
-                    <% types.forEach((type) => { %>
-                        <option
-                            value="<%= type %>"
-                            <%= resource.resource_type === type ? 'selected' : '' %>
-                        >
-                            <%= type %>
-                        </option>
-                    <% }); %>
-                </select>
-
-                <label class="resource-publish" for="isPublished">
+                    <label for="title">Title</label>
                     <input
-                        id="isPublished"
-                        name="isPublished"
-                        type="checkbox"
-                        <%= resource.is_published ? 'checked' : '' %>
+                        id="title"
+                        name="title"
+                        type="text"
+                        value="<%= resource.title %>"
+                        maxlength="150"
+                        required
                     >
-                    Make this message available to members
-                </label>
 
-                <button
-                    class="welcome-link welcome-link--primary"
-                    type="submit"
-                >
-                    <%= resource.id ? 'Save changes' : 'Add resource' %>
-                </button>
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        maxlength="1000"
+                        required
+                    ><%= resource.message %></textarea>
 
-                <a
-                    class="welcome-link welcome-link--secondary"
-                    href="/admin/resources"
-                >
-                    Cancel
-                </a>
-            </form>
+                    <div class="resource-editor-selects">
+                        <div>
+                            <label for="topic">Topic</label>
+                            <select id="topic" name="topic" required>
+                                <option
+                                    value=""
+                                    disabled
+                                    <%= resource.topic === '' ? 'selected' : '' %>
+                                >
+                                    Choose a topic
+                                </option>
+
+                                <% topics.forEach((topic) => { %>
+                                    <option
+                                        value="<%= topic %>"
+                                        <%= resource.topic === topic ? 'selected' : '' %>
+                                    >
+                                        <%= topic %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="resourceType">Resource type</label>
+                            <select
+                                id="resourceType"
+                                name="resourceType"
+                                required
+                            >
+                                <option
+                                    value=""
+                                    disabled
+                                    <%= resource.resource_type === '' ? 'selected' : '' %>
+                                >
+                                    Choose a resource type
+                                </option>
+
+                                <% types.forEach((type) => { %>
+                                    <option
+                                        value="<%= type %>"
+                                        <%= resource.resource_type === type ? 'selected' : '' %>
+                                    >
+                                        <%= type %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label for="author">Author (optional)</label>
+                    <input
+                        id="author"
+                        name="author"
+                        type="text"
+                        value="<%= resource.author || '' %>"
+                        maxlength="150"
+                        placeholder="Who wrote or said these words?"
+                    >
+
+                    <label for="source">Source (optional)</label>
+                    <input
+                        id="source"
+                        name="source"
+                        type="text"
+                        value="<%= resource.source || '' %>"
+                        maxlength="250"
+                        placeholder="For example: Bible · John 14:27"
+                    >
+
+                    <label for="sourceUrl">Source URL (optional)</label>
+                    <input
+                        id="sourceUrl"
+                        name="sourceUrl"
+                        type="url"
+                        value="<%= resource.source_url || '' %>"
+                        maxlength="2000"
+                        placeholder="https://..."
+                    >
+
+                    <div class="resource-editor-publish">
+                        <input
+                            id="isPublished"
+                            name="isPublished"
+                            type="checkbox"
+                            aria-describedby="publish-hint"
+                            <%= resource.is_published ? 'checked' : '' %>
+                        >
+
+                        <div>
+                            <label for="isPublished">Publish this resource</label>
+                            <p id="publish-hint">
+                                Make this message available to members.
+                                Leave unchecked to save it as a draft.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="resource-editor-submit" type="submit">
+                        <%= resource.id ? 'Save changes' : 'Add resource' %>
+                    </button>
+
+                    <a class="resource-editor-cancel" href="/admin/resources">
+                        Cancel
+                    </a>
+                </form>
+            </div>
         </section>
     </main>
 </body>
