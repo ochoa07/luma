@@ -6,14 +6,9 @@ export async function findComfortResource(topic, resourceType) {
                 author, source, source_url
          FROM resources
          WHERE is_published = true
-           AND (topic = $1 OR topic = 'Just something encouraging')
-         ORDER BY
-            CASE
-                WHEN topic = $1 AND ($2 = 'Anything' OR resource_type = $2) THEN 0
-                WHEN topic = $1 THEN 1
-                ELSE 2
-            END,
-            id
+           AND topic = $1
+           AND ($2 = 'Anything' OR resource_type = $2)
+         ORDER BY RANDOM()
          LIMIT 1`,
         [topic, resourceType]
     );
