@@ -4,6 +4,7 @@ import {
     findEditableSuggestion,
     resubmitSuggestion,
     deleteSuggestionByUser,
+    findSuggestionDuplicates,
 } from '../models/suggestions.js';
 
 export function createSuggestionsController({ topics, types }) {
@@ -40,15 +41,31 @@ export function createSuggestionsController({ topics, types }) {
             Number(value) <= 2147483647;
     }
 
-    async function showSuggestions(req, res) {
-        const suggestions = await listSuggestionsByUser(
-            req.session.userId
-        );
+    async function renderSuggestions(res, userId, {
+        status = 200,
+        invalid = false,
+        formValues = {
+            title: '',
+            message: '',
+            topic: '',
+            resource_type: '',
+        },
+        duplicates = [],
+    } = {}) {
+        const suggestions = await listSuggestionsByUser(userId);
 
-        return res.render('suggestions', {
+        return res.status(status).render('suggestions', {
             suggestions,
             topics,
             types,
+            invalid,
+            formValues,
+            duplicates,
+        });
+    }
+
+    async function showSuggestions(req, res) {
+        return renderSuggestions(res, req.session.userId, {
             invalid: req.query.invalid === '1',
         });
     }
@@ -57,7 +74,29 @@ export function createSuggestionsController({ topics, types }) {
         const suggestion = readSuggestion(req.body);
 
         if (!isValidSuggestion(suggestion)) {
-            return res.redirect(303, '/suggestions?invalid=1');
+            return renderSuggestions(res, req.session.userId, {
+                status: 400,
+                invalid: true,
+                formValues: suggestion,
+            });
+        }
+
+        const confirmedDuplicate =
+            req.body?.action === 'confirm-duplicate' &&
+            req.body?.checkedTitle === suggestion.title;
+
+        if (!confirmedDuplicate) {
+            const duplicates = await findSuggestionDuplicates(
+                req.session.userId,
+                suggestion.title
+            );
+
+            if (duplicates.length > 0) {
+                return renderSuggestions(res, req.session.userId, {
+                    formValues: suggestion,
+                    duplicates,
+                });
+            }
         }
 
         await createSuggestion(req.session.userId, {

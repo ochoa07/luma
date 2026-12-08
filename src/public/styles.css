@@ -4524,3 +4524,69 @@ a.wordmark {
     align-items: center;
     gap: 16px;
 }
+
+/* Possible duplicate suggestions */
+
+.suggestion-duplicate-warning {
+    padding: 22px;
+    border: 1px solid rgba(235, 197, 132, 0.65);
+    border-radius: 18px;
+    background: rgba(209, 156, 73, 0.1);
+    text-align: left;
+}
+
+.suggestion-duplicate-warning h2 {
+    margin: 0 0 12px;
+    color: #ffe0ac;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.suggestion-duplicate-warning p,
+.suggestion-duplicate-warning li {
+    color: #eee3d4;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.suggestion-duplicate-warning ul {
+    padding-left: 22px;
+}
+
+.suggestion-duplicate-warning li + li {
+    margin-top: 10px;
+}
+
+.suggestion-duplicate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.suggestion-duplicate-links a {
+    color: #ffe0ac;
+    text-underline-offset: 4px;
+}
+
+.suggestion-submit-anyway {
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid #c4a0d7;
+    border-radius: 14px;
+    background: rgba(188, 139, 214, 0.12);
+    color: #f0dbff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.suggestion-submit-anyway:hover {
+    background: rgba(188, 139, 214, 0.23);
+}
+
+.suggestion-submit-anyway:focus-visible,
+.suggestion-duplicate-links a:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}

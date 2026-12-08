@@ -271,3 +271,27 @@ export async function editSuggestionDuringReview(
 
     return rowCount > 0;
 }
+
+export async function findSuggestionDuplicates(userId, title) {
+    const { rows } = await pool.query(
+        `SELECT id, title, 'Published resource' AS match_type
+         FROM resources
+         WHERE is_published = true
+           AND lower(regexp_replace(btrim(title), '\\s+', ' ', 'g'))
+               = lower(regexp_replace(btrim($2::text), '\\s+', ' ', 'g'))
+
+         UNION ALL
+
+         SELECT id, title, 'Your suggestion' AS match_type
+         FROM resource_suggestions
+         WHERE user_id = $1
+           AND lower(regexp_replace(btrim(title), '\\s+', ' ', 'g'))
+               = lower(regexp_replace(btrim($2::text), '\\s+', ' ', 'g'))
+
+         ORDER BY match_type, title, id
+         LIMIT 10`,
+        [userId, title]
+    );
+
+    return rows;
+}

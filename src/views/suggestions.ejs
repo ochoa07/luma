@@ -32,11 +32,59 @@
                     action="/suggestions"
                     method="post"
                 >
+                    <% if (duplicates.length > 0) { %>
+                        <section
+                            class="suggestion-duplicate-warning"
+                            aria-labelledby="duplicate-title"
+                            role="status"
+                        >
+                            <h2 id="duplicate-title">
+                                These words might already be here.
+                            </h2>
+
+                            <p>
+                                We found matching titles. Check them before
+                                sending your suggestion.
+                            </p>
+
+                            <ul>
+                                <% duplicates.forEach((match) => { %>
+                                    <li>
+                                        <strong><%= match.title %></strong>
+                                        <span>· <%= match.match_type %></span>
+                                    </li>
+                                <% }); %>
+                            </ul>
+
+                            <div class="suggestion-duplicate-links">
+                                <a href="/resources" target="_blank" rel="noopener">
+                                    Explore published resources ↗
+                                </a>
+
+                                <a href="#my-suggestions-title">
+                                    Check my suggestions
+                                </a>
+                            </div>
+
+                            <p>
+                                If yours is different, you can still submit it.
+                                Your suggestion has not been saved yet.
+                            </p>
+                        </section>
+
+                        <input
+                            type="hidden"
+                            name="checkedTitle"
+                            value="<%= formValues.title %>"
+                        >
+                    <% } %>
+
                     <label for="title">Title</label>
                     <input
                         id="title"
                         name="title"
                         type="text"
+                        value="<%= formValues.title %>"
                         maxlength="150"
                         required
                     >
@@ -49,15 +97,20 @@
                         maxlength="1000"
                         placeholder="Share the words you want someone else to hear…"
                         required
-                    ></textarea>
+                    ><%= formValues.message %></textarea>
 
                     <div class="suggestion-selects">
                         <div>
                             <label for="topic">Topic</label>
+
                             <select id="topic" name="topic" required>
                                 <option value="">Choose a topic</option>
+
                                 <% topics.forEach((topic) => { %>
-                                    <option value="<%= topic %>">
+                                    <option
+                                        value="<%= topic %>"
+                                        <%= formValues.topic === topic ? 'selected' : '' %>
+                                    >
                                         <%= topic %>
                                     </option>
                                 <% }); %>
@@ -66,14 +119,21 @@
 
                         <div>
                             <label for="resource-type">Message type</label>
+
                             <select
                                 id="resource-type"
                                 name="resourceType"
                                 required
                             >
                                 <option value="">Choose a type</option>
+
                                 <% types.forEach((type) => { %>
-                                    <option value="<%= type %>">
+                                    <option
+                                        value="<%= type %>"
+                                        <%= formValues.resource_type === type
+                                            ? 'selected'
+                                            : '' %>
+                                    >
                                         <%= type %>
                                     </option>
                                 <% }); %>
@@ -81,9 +141,27 @@
                         </div>
                     </div>
 
-                    <button class="suggestion-send" type="submit">
-                        Send suggestion
+                    <button
+                        class="suggestion-send"
+                        type="submit"
+                        name="action"
+                        value="check"
+                    >
+                        <%= duplicates.length > 0
+                            ? 'Check my updated suggestion'
+                            : 'Send suggestion' %>
                     </button>
+
+                    <% if (duplicates.length > 0) { %>
+                        <button
+                            class="suggestion-submit-anyway"
+                            type="submit"
+                            name="action"
+                            value="confirm-duplicate"
+                        >
+                            Mine is different — submit anyway
+                        </button>
+                    <% } %>
                 </form>
             </div>
 
