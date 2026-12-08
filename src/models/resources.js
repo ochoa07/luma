@@ -33,15 +33,31 @@ export async function saveResource(userId, resourceId) {
     );
 }
 
-export async function listSavedResources(userId) {
+export async function listSavedResources(
+    userId,
+    { search = '', resourceType = '' } = {}
+) {
     const { rows } = await pool.query(
-        `SELECT r.id, r.title, r.message, r.resource_type,
-                r.author, r.source, r.source_url
+        `SELECT
+            r.id,
+            r.title,
+            r.message,
+            r.resource_type,
+            r.author,
+            r.source,
+            r.source_url
          FROM saved_resources AS s
          JOIN resources AS r ON r.id = s.resource_id
-         WHERE s.user_id = $1 AND r.is_published = true
+         WHERE s.user_id = $1
+           AND r.is_published = true
+           AND (
+               $2 = ''
+               OR strpos(lower(r.title), lower($2)) > 0
+               OR strpos(lower(r.message), lower($2)) > 0
+           )
+           AND ($3 = '' OR r.resource_type = $3)
          ORDER BY s.saved_at DESC, s.resource_id DESC`,
-        [userId]
+        [userId, search, resourceType]
     );
 
     return rows;

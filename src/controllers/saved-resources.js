@@ -5,8 +5,38 @@ import {
 } from '../models/resources.js';
 
 export async function showSavedResources(req, res) {
-    const resources = await listSavedResources(req.session.userId);
-    return res.render('saved', { resources });
+    const types = ['Scripture', 'Quote', 'Conference talk'];
+
+    const search = typeof req.query.search === 'string'
+        ? req.query.search.trim()
+        : '';
+
+    const resourceType = typeof req.query.resourceType === 'string'
+        ? req.query.resourceType
+        : '';
+
+    let searchError = null;
+
+    if (search.length > 100) {
+        searchError = 'Keep your search to 100 characters or fewer.';
+    } else if (resourceType && !types.includes(resourceType)) {
+        searchError = 'Choose a resource type from the list.';
+    }
+
+    const resources = searchError
+        ? []
+        : await listSavedResources(req.session.userId, {
+            search,
+            resourceType,
+        });
+
+    return res.status(searchError ? 400 : 200).render('saved', {
+        resources,
+        search,
+        resourceType,
+        types,
+        searchError,
+    });
 }
 
 export async function saveMessage(req, res) {

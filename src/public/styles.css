@@ -4504,3 +4504,23 @@ a.wordmark {
         padding: 22px;
     }
 }
+
+/* Saved collection filters */
+
+.saved-screen .library-filters {
+    grid-template-columns: 1fr;
+}
+
+.saved-screen .saved-result-count {
+    margin: 0 0 22px;
+    color: #c9c2df;
+    text-align: left;
+}
+
+.saved-screen .saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}

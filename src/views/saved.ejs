@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('partials/head', { title: 'Saved messages | Luma' }) %>
+    <%- include('partials/head', {
+        title: 'Saved messages | Luma'
+    }) %>
 </head>
 <body>
     <%- include('partials/nav') %>
@@ -14,26 +16,113 @@
             </div>
 
             <h1 id="saved-title">Saved messages</h1>
+
             <p class="saved-intro">
                 Keep the words you want to come back to.
             </p>
 
-            <% if (resources.length === 0) { %>
-                <div class="saved-empty">
-                    <span class="saved-empty-symbol" aria-hidden="true">♡</span>
-                    <h2>Your collection starts here.</h2>
-                    <p>
-                        When a message means something to you,
-                        save it and you’ll find it here.
-                    </p>
-                    <a
-                        class="saved-primary"
-                        href="/check-in/comfort"
+            <form
+                class="library-search"
+                action="/saved"
+                method="get"
+                role="search"
+                aria-label="Search saved messages"
+                <% if (searchError) { %>
+                    aria-describedby="saved-search-error"
+                <% } %>
+            >
+                <label for="saved-search">Search your collection</label>
+
+                <div class="library-search-controls">
+                    <input
+                        id="saved-search"
+                        name="search"
+                        type="search"
+                        value="<%= search %>"
+                        maxlength="100"
+                        placeholder="Search saved titles or messages…"
                     >
-                        Find a little comfort
-                    </a>
+                </div>
+
+                <div class="library-filters">
+                    <div class="library-filter">
+                        <label for="saved-type">Resource type</label>
+
+                        <select id="saved-type" name="resourceType">
+                            <option value="">All types</option>
+
+                            <% types.forEach((type) => { %>
+                                <option
+                                    value="<%= type %>"
+                                    <%= resourceType === type
+                                        ? 'selected'
+                                        : '' %>
+                                >
+                                    <%= type %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="library-filter-actions">
+                    <button class="library-save" type="submit">
+                        Find saved messages
+                    </button>
+
+                    <% if (search || resourceType) { %>
+                        <a class="library-clear" href="/saved">
+                            Clear all
+                        </a>
+                    <% } %>
+                </div>
+            </form>
+
+            <% if (searchError) { %>
+                <p
+                    id="saved-search-error"
+                    class="library-search-error"
+                    role="alert"
+                >
+                    <%= searchError %>
+                </p>
+            <% } else if (resources.length === 0) { %>
+                <div class="saved-empty">
+                    <span class="saved-empty-symbol" aria-hidden="true">
+                        ♡
+                    </span>
+
+                    <% if (search || resourceType) { %>
+                        <h2>No matching saved messages.</h2>
+
+                        <p>
+                            Try another word or clear your filters
+                            to see your collection.
+                        </p>
+
+                        <a class="saved-primary" href="/saved">
+                            View all saved messages
+                        </a>
+                    <% } else { %>
+                        <h2>Your collection starts here.</h2>
+
+                        <p>
+                            When a message means something to you,
+                            save it and you’ll find it here.
+                        </p>
+
+                        <a class="saved-primary" href="/resources">
+                            Explore resources
+                        </a>
+                    <% } %>
                 </div>
             <% } else { %>
+                <p class="saved-result-count">
+                    <%= resources.length %>
+                    <%= resources.length === 1 ? 'message' : 'messages' %>
+                    shown
+                </p>
+
                 <ul class="saved-list" role="list">
                     <% resources.forEach((resource) => { %>
                         <li class="saved-card">
@@ -48,7 +137,9 @@
                             <% if (resource.author || resource.source) { %>
                                 <p class="resource-attribution">
                                     <%= resource.author || '' %>
-                                    <%= resource.author && resource.source ? ' · ' : '' %>
+                                    <%= resource.author && resource.source
+                                        ? ' · '
+                                        : '' %>
                                     <%= resource.source || '' %>
                                 </p>
                             <% } %>
@@ -86,6 +177,13 @@
             <% } %>
 
             <div class="saved-actions">
+                <a
+                    class="welcome-link welcome-link--secondary"
+                    href="/resources"
+                >
+                    Explore resources
+                </a>
+
                 <a class="saved-primary" href="/">Back home</a>
             </div>
         </section>
