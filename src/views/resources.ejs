@@ -25,14 +25,65 @@
                 Save the messages that speak to you.
             </p>
 
-            <% if (resources.length === 0) { %>
+            <form
+                class="library-search"
+                action="/resources"
+                method="get"
+                role="search"
+            >
+                <label for="resource-search">Search resources</label>
+
+                <div class="library-search-controls">
+                    <input
+                        id="resource-search"
+                        name="search"
+                        type="search"
+                        value="<%= search %>"
+                        maxlength="100"
+                        placeholder="Search titles or messages…"
+                        <% if (searchError) { %>
+                            aria-invalid="true"
+                            aria-describedby="search-error"
+                        <% } %>
+                    >
+
+                    <button class="library-save" type="submit">
+                        Search
+                    </button>
+
+                    <% if (search) { %>
+                        <a class="library-clear" href="/resources">
+                            Clear search
+                        </a>
+                    <% } %>
+                </div>
+            </form>
+
+            <% if (searchError) { %>
+                <p id="search-error" class="library-search-error" role="alert">
+                    <%= searchError %>
+                </p>
+            <% } %>
+
+            <% if (searchError) { %>
+                <p>Please shorten your search and try again.</p>
+            <% } else if (resources.length === 0) { %>
                 <div class="library-empty">
                     <span aria-hidden="true">✧</span>
-                    <h2>A little comfort is on its way.</h2>
-                    <p>
-                        Published resources will appear here.
-                        Check back soon.
-                    </p>
+
+                    <% if (search) { %>
+                        <h2>No matching resources yet.</h2>
+                        <p>
+                            Try another word or clear your search
+                            to explore all resources.
+                        </p>
+                    <% } else { %>
+                        <h2>A little comfort is on its way.</h2>
+                        <p>
+                            Published resources will appear here.
+                            Check back soon.
+                        </p>
+                    <% } %>
                 </div>
             <% } else { %>
                 <p class="library-count">

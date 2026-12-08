@@ -3993,3 +3993,64 @@ a.wordmark {
         padding: 24px;
     }
 }
+
+/* Resource search */
+
+.library-search {
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.library-search > label {
+    display: block;
+    margin-bottom: 10px;
+    color: #f6f3ff;
+    font-weight: 600;
+}
+
+.library-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.library-search input {
+    flex: 1 1 260px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #8980ac;
+    border-radius: 14px;
+    background: #191e39;
+    color: #f6f3ff;
+    font: inherit;
+}
+
+.library-search input::placeholder {
+    color: #bcb9d5;
+}
+
+.library-search input:focus-visible,
+.library-clear:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}
+
+.library-clear {
+    padding: 12px 4px;
+    color: #ddccff;
+    text-underline-offset: 5px;
+}
+
+.library-search-error {
+    color: #ffd0df;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    .library-search input {
+        flex-basis: 100%;
+    }
+}

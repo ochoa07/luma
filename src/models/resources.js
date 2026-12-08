@@ -149,7 +149,7 @@ export async function deleteResource(id) {
     return rowCount > 0;
 }
 
-export async function listPublishedResources(userId) {
+export async function listPublishedResources(userId, search = '') {
     const { rows } = await pool.query(
         `SELECT
             r.id,
@@ -168,8 +168,13 @@ export async function listPublishedResources(userId) {
             ) AS is_saved
          FROM resources AS r
          WHERE r.is_published = true
+           AND (
+               $2 = ''
+               OR strpos(lower(r.title), lower($2)) > 0
+               OR strpos(lower(r.message), lower($2)) > 0
+           )
          ORDER BY r.id DESC`,
-        [userId]
+        [userId, search]
     );
 
     return rows;
