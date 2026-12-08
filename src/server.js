@@ -16,6 +16,7 @@ import adminSuggestionsRouter from './routes/admin-suggestions.js';
 import adminUsersRouter from './routes/admin-users.js';
 import { findUserRoleById } from './models/users.js';
 import { currentUser } from './middleware/current-user.js';
+import resourcesRouter from './routes/resources.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -85,6 +86,7 @@ app.use('/check-in', createCheckInRouter({
 
 app.use('/gratitude', gratitudeRouter);
 app.use(savedResourcesRouter);
+app.use('/resources', resourcesRouter);
 
 app.use('/suggestions', createSuggestionsRouter({
     topics: comfortTopics,

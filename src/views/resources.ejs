@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'Explore resources | Luma'
+    }) %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <main class="welcome-screen library-screen">
+        <section
+            class="library-content"
+            aria-labelledby="library-title"
+        >
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
+            <h1 id="library-title">Words to come back to.</h1>
+
+            <p class="library-intro">
+                Explore a little peace, hope, and encouragement.
+                Save the messages that speak to you.
+            </p>
+
+            <% if (resources.length === 0) { %>
+                <div class="library-empty">
+                    <span aria-hidden="true">✧</span>
+                    <h2>A little comfort is on its way.</h2>
+                    <p>
+                        Published resources will appear here.
+                        Check back soon.
+                    </p>
+                </div>
+            <% } else { %>
+                <p class="library-count">
+                    <%= resources.length %>
+                    <%= resources.length === 1 ? 'resource' : 'resources' %>
+                    to explore
+                </p>
+
+                <ul class="library-list" role="list">
+                    <% resources.forEach((resource) => { %>
+                        <li class="library-card">
+                            <div class="library-badges">
+                                <span class="library-type">
+                                    <%= resource.resource_type %>
+                                </span>
+
+                                <span class="library-topic">
+                                    <%= resource.topic %>
+                                </span>
+                            </div>
+
+                            <h2><%= resource.title %></h2>
+
+                            <p class="library-message"><%= resource.message %></p>
+
+                            <% if (resource.author || resource.source) { %>
+                                <p class="resource-attribution">
+                                    <%= resource.author || '' %>
+                                    <%= resource.author && resource.source
+                                        ? ' · '
+                                        : '' %>
+                                    <%= resource.source || '' %>
+                                </p>
+                            <% } %>
+
+                            <% if (
+                                resource.source_url &&
+                                /^https?:\/\//i.test(resource.source_url)
+                            ) { %>
+                                <p class="resource-source">
+                                    <a
+                                        href="<%= resource.source_url %>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Read the original source ↗
+                                    </a>
+                                </p>
+                            <% } %>
+
+                            <div class="library-card-actions">
+                                <% if (resource.is_saved) { %>
+                                    <a
+                                        class="library-saved"
+                                        href="/saved"
+                                        aria-label="View <%= resource.title %> in saved messages"
+                                    >
+                                        ✓ Saved message
+                                    </a>
+                                <% } else { %>
+                                    <form
+                                        action="/resources/<%= resource.id %>/save"
+                                        method="post"
+                                    >
+                                        <button
+                                            class="library-save"
+                                            type="submit"
+                                            aria-label="Save <%= resource.title %>"
+                                        >
+                                            Save message
+                                        </button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+            <% } %>
+
+            <div class="library-footer">
+                <a href="/check-in/comfort">Find comfort for today</a>
+                <a href="/">← Back home</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
