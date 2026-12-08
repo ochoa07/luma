@@ -17,6 +17,7 @@ import adminUsersRouter from './routes/admin-users.js';
 import { findUserRoleById } from './models/users.js';
 import { currentUser } from './middleware/current-user.js';
 import resourcesRouter from './routes/resources.js';
+import aboutRouter from './routes/about.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -105,6 +106,8 @@ app.use('/admin/resources', createAdminResourcesRouter({
 app.use('/admin/suggestions', adminSuggestionsRouter);
 
 app.use('/admin/users', adminUsersRouter);
+
+app.use('/about', aboutRouter);
 
 app.use((req, res) => {
     return res.status(404).render('404');

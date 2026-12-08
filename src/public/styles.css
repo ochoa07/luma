@@ -4817,3 +4817,96 @@ a.wordmark {
         gap: 14px;
     }
 }
+
+/* Our story */
+
+.about-screen {
+    padding: 64px 24px;
+}
+
+.about-content {
+    width: min(100%, 820px);
+    margin-inline: auto;
+}
+
+.about-heading {
+    margin: 30px 0 36px;
+    text-align: center;
+}
+
+.about-eyebrow {
+    margin-bottom: 14px;
+    color: #d7baf3;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.about-heading h1 {
+    margin: 0;
+    color: #f8f4ff;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.15;
+}
+
+.about-story {
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid rgba(203, 183, 241, 0.3);
+    border-radius: 28px;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(192, 153, 255, 0.09)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.about-story p {
+    margin: 0 0 24px;
+    color: #e2ddef;
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.about-story .about-opening {
+    color: #f7f0ff;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.about-story .about-closing {
+    padding-top: 24px;
+    border-top: 1px solid rgba(203, 183, 241, 0.2);
+    color: #ead8ff;
+}
+
+.about-story .about-signature {
+    margin-bottom: 0;
+    color: #c9dcff;
+    font-size: 0.95rem;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+    .about-screen {
+        padding: 40px 18px;
+    }
+
+    .about-story {
+        border-radius: 20px;
+    }
+
+    .about-actions > a {
+        box-sizing: border-box;
+        width: 100%;
+        text-align: center;
+    }
+}
