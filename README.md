@@ -1,39 +1,146 @@
 # Luma
 
-Luma is my final project for CSE 340. I wanted to make a website I would actually use on a hard day. The idea is simple. You can take a moment to check in with yourself, find a gospel message that fits what you need, and write down one thing you’re grateful for.
+Luma is my final project for CSE 340. It is a place to find comfort, remember small moments of gratitude, and share words that might help someone else.
 
-[Try Luma on Render](https://luma-n86h.onrender.com/)
+The idea came from a classmate who shared a scripture that had helped his mom through a difficult time. That small act of kindness inspired me to create a space where people can share resources that helped them.
 
-## How it works
+[Visit Luma](https://luma-n86h.onrender.com/)
 
-When you sign in, Luma welcomes you by your first name. You can write how you feel, pick more than one feeling, or skip that question.
+## Features
 
-Then Luma asks what would help right now. If you pick something like peace or hope, it can show you a scripture, a quote, or a General Conference talk. You can save the message for later or remove it from your saved list.
+### Comfort and resources
 
-You can also keep a private gratitude journal and go back to edit or delete your own entries.
+- Check in by choosing feelings and writing an optional reflection.
+- Choose what you need, such as peace, hope, or strength.
+- Receive a published scripture, quote, or conference talk.
+- Request another matching resource without immediately repeating the current message when another match exists.
+- Browse published resources and search titles and messages.
+- Filter resources by topic and type.
+- Save resources and search or filter your saved collection.
+- View authors, sources, and original links when provided.
 
-## Who can do what
+### Gratitude journal
 
-- **Members** can check in, save messages, write in their journal, and suggest a resource that helped them. They can see the status and review history of their own suggestions.
-- **Contributors** can review suggestions, approve them, or ask for changes with feedback.
-- **Admins** can also review suggestions. The admin dashboard for managing users, roles, and resources is planned.
+- Create, edit, and delete private gratitude entries.
+- Get writing prompts without replacing your own words.
+- Read past entries on a separate journal page.
+- View automatically recorded dates and times in Mountain Time.
+- Search entries and filter by an inclusive date range.
 
-## How the code is organized
+### Community suggestions
 
-Luma uses Node.js and Express for the server, EJS for the pages, and PostgreSQL for the database. It’s deployed on Render.
+- Suggest a resource for review.
+- Receive warnings about matching titles in published resources or your own suggestions.
+- Review possible duplicates and submit anyway when appropriate.
+- Track suggestion status and review history.
+- Update suggestions when changes are requested.
+- Delete your own suggestions.
+- See an unread updates badge and mark updates as read.
 
-The gratitude journal is a good example of how I’m using MVC. Start with `src/routes/gratitude.js`, then follow it to the controller that handles the request and the model that talks to PostgreSQL.
+### Review and administration
 
-[Leave feedback in GitHub Issues](https://github.com/ochoa07/luma/issues)
+- Contributors can start reviews, approve, request changes, or reject suggestions.
+- Reviewers can correct wording while a suggestion is under review.
+- Reviewer corrections are recorded in the suggestion history.
+- Review queues can be filtered by status, topic, and resource type.
+- Admins can publish approved suggestions.
+- Admins can create, edit, publish, and delete resources.
+- Admins can manage account roles and view dashboard counts.
 
-## Recent updates
+### Shared pages
 
-This week, I added custom 404 and error pages that match Luma’s design. Both pages have a link back home.
+- Public Our Story page explaining why Luma was created.
+- Shared navigation, footer, and active page indicators.
+- Custom error and page-not-found pages.
 
-I also created a shared EJS head partial for the page title, viewport settings, and stylesheet. Each page passes in its own title, so I can update the shared markup in one place.
+## Account roles
 
-I tested these changes locally.
+- **Member:** uses comfort resources, saved messages, the gratitude journal, and resource suggestions.
+- **Contributor:** has member features and can review suggestions.
+- **Admin:** has contributor features and can manage resources, publish approved suggestions, and manage user roles.
 
-## What I’m working on next
+## Technology
 
-I still need to finish the admin dashboard and connect approved suggestions to publishing. Before the final submission, I’ll add the database diagram and test account emails.
+- Node.js and Express
+- JavaScript ES modules
+- EJS templates
+- PostgreSQL and parameterized SQL queries
+- bcrypt password hashing
+- express-session and connect-pg-simple
+- HTML, CSS, and browser JavaScript
+- Render deployment
+
+Resources are currently added manually or through community suggestions. Luma does not currently use an external content API.
+
+## Project structure
+
+- `src/routes/` defines URLs and applies route protection.
+- `src/controllers/` handles requests, validates input, and chooses responses.
+- `src/models/` reads and updates database records.
+- `src/views/` contains EJS pages and shared partials.
+- `src/middleware/` handles authentication, authorization, current user information, and errors.
+- `src/public/` contains styles and browser JavaScript.
+- Root SQL files define the database schema and later changes.
+
+## Run locally
+
+1. Install Node.js and PostgreSQL.
+2. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ochoa07/luma.git
+   cd luma
+   npm install
+   ```
+
+3. Create a PostgreSQL database for Luma.
+4. Run the numbered SQL files in order for a new database. For an existing database, apply only changes that have not already been applied.
+5. Create a `.env` file in the project root:
+
+   ```env
+   DB_URL=postgresql://USERNAME:PASSWORD@localhost:5432/luma
+   SESSION_SECRET=replace-with-a-long-random-secret
+   PORT=3000
+   ```
+
+6. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Open `http://localhost:3000`.
+
+Use `npm start` to run without development file watching.
+
+Do not commit `.env` or real credentials.
+
+## Database notes
+
+The main tables store users, resources, saved resources, gratitude entries, resource suggestions, and suggestion status history.
+
+Journal entries and saved resources are associated with their owner. Suggestions also keep a history of review decisions and corrections.
+
+Apply database changes to both local and deployed databases. Pushing code does not automatically run the SQL files.
+
+## Verification
+
+Manual checks cover:
+
+- Registration, sign-in, and sign-out.
+- Role restrictions and ownership of private records.
+- Resource search, filters, saving, and removal.
+- Comfort matching and requesting another resource.
+- Journal creation, editing, deletion, prompts, search, and dates.
+- Duplicate suggestion warnings.
+- Suggestion review, corrections, resubmission, and publishing.
+- Unread update badges and marking updates as read.
+- Empty states and invalid form submissions.
+
+The project does not currently have an automated test suite. A final deployment and requirements review is still planned.
+
+## Author
+
+Created by Chelsea Ochoa Mata for CSE 340.
+
+[GitHub repository](https://github.com/ochoa07/luma)
