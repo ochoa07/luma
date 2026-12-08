@@ -22,6 +22,11 @@
             <p class="comfort-result-intro">
                 Take your time with these words.
             </p>
+            <% if (notice) { %>
+                <p class="comfort-result-notice" role="status">
+                    <%= notice %>
+                </p>
+            <% } %>
 
             <article
                 class="comfort-result"
@@ -65,10 +70,40 @@
                 >
                     <button type="submit">Save message</button>
                 </form>
+
+                <form
+                    class="comfort-another-form"
+                    action="/check-in/comfort"
+                    method="post"
+                >
+                    <input
+                        type="hidden"
+                        name="topic"
+                        value="<%= selectedTopic %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="resourceType"
+                        value="<%= selectedType %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="previousId"
+                        value="<%= resource.id %>"
+                    >
+
+                    <button class="comfort-another-button" type="submit">
+                        Show me another
+                    </button>
+                </form>
+
             </article>
 
             <div class="comfort-result-links">
                 <a href="/check-in/comfort">Choose something else</a>
+                <a href="/resources">Explore all resources</a>
                 <a href="/">Back home</a>
             </div>
         </section>

@@ -4106,3 +4106,44 @@ a.wordmark {
         grid-template-columns: 1fr;
     }
 }
+
+/* Another comfort resource */
+
+.comfort-another-form {
+    margin-top: 16px;
+}
+
+.comfort-another-button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 22px;
+    border: 1px solid #8db5df;
+    border-radius: 16px;
+    background: #253e58;
+    color: #e1efff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comfort-another-button:hover {
+    background: #304e6d;
+}
+
+.comfort-another-button:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}
+
+.comfort-result-notice {
+    max-width: 650px;
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    border: 1px solid #8db5df;
+    border-radius: 16px;
+    background: #253e58;
+    color: #e1efff;
+    line-height: 1.6;
+    text-align: center;
+}

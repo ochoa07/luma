@@ -1,6 +1,10 @@
 import { pool } from '../db.js';
 
-export async function findComfortResource(topic, resourceType) {
+export async function findComfortResource(
+    topic,
+    resourceType,
+    excludeId = null
+) {
     const { rows } = await pool.query(
         `SELECT id, title, message, resource_type, topic,
                 author, source, source_url
@@ -8,9 +12,11 @@ export async function findComfortResource(topic, resourceType) {
          WHERE is_published = true
            AND topic = $1
            AND ($2 = 'Anything' OR resource_type = $2)
-         ORDER BY RANDOM()
+         ORDER BY
+            CASE WHEN id = $3::integer THEN 1 ELSE 0 END,
+            RANDOM()
          LIMIT 1`,
-        [topic, resourceType]
+        [topic, resourceType, excludeId]
     );
 
     return rows[0] ?? null;
