@@ -30,6 +30,9 @@
                 action="/resources"
                 method="get"
                 role="search"
+                <% if (searchError) { %>
+                    aria-describedby="search-error"
+                <% } %>
             >
                 <label for="resource-search">Search resources</label>
 
@@ -41,19 +44,53 @@
                         value="<%= search %>"
                         maxlength="100"
                         placeholder="Search titles or messages…"
-                        <% if (searchError) { %>
-                            aria-invalid="true"
-                            aria-describedby="search-error"
-                        <% } %>
                     >
+                </div>
 
+                <div class="library-filters">
+                    <div class="library-filter">
+                        <label for="resource-topic">What do you need?</label>
+
+                        <select id="resource-topic" name="topic">
+                            <option value="">All topics</option>
+
+                            <% topics.forEach((item) => { %>
+                                <option
+                                    value="<%= item %>"
+                                    <%= topic === item ? 'selected' : '' %>
+                                >
+                                    <%= item %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div class="library-filter">
+                        <label for="resource-type">Resource type</label>
+
+                        <select id="resource-type" name="resourceType">
+                            <option value="">All types</option>
+
+                            <% types.forEach((type) => { %>
+                                <option
+                                    value="<%= type %>"
+                                    <%= resourceType === type ? 'selected' : '' %>
+                                >
+                                    <%= type %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="library-filter-actions">
                     <button class="library-save" type="submit">
-                        Search
+                        Find resources
                     </button>
 
-                    <% if (search) { %>
+                    <% if (search || topic || resourceType) { %>
                         <a class="library-clear" href="/resources">
-                            Clear search
+                            Clear all
                         </a>
                     <% } %>
                 </div>
@@ -66,16 +103,16 @@
             <% } %>
 
             <% if (searchError) { %>
-                <p>Please shorten your search and try again.</p>
+                <p>Check your search and filter choices, then try again.</p>
             <% } else if (resources.length === 0) { %>
                 <div class="library-empty">
                     <span aria-hidden="true">✧</span>
 
-                    <% if (search) { %>
+                    <% if (search || topic || resourceType) { %>
                         <h2>No matching resources yet.</h2>
                         <p>
-                            Try another word or clear your search
-                            to explore all resources.
+                            Try another word, choose a different filter,
+                            or clear all to explore every resource.
                         </p>
                     <% } else { %>
                         <h2>A little comfort is on its way.</h2>

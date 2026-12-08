@@ -4054,3 +4054,55 @@ a.wordmark {
         flex-basis: 100%;
     }
 }
+
+/* Resource library filters */
+
+.library-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.library-filter {
+    min-width: 0;
+}
+
+.library-filter label {
+    display: block;
+    margin-bottom: 10px;
+    color: #f6f3ff;
+    font-weight: 600;
+}
+
+.library-filter select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #8980ac;
+    border-radius: 14px;
+    background: #191e39;
+    color: #f6f3ff;
+    color-scheme: dark;
+    font: inherit;
+}
+
+.library-filter select:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}
+
+.library-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .library-filters {
+        grid-template-columns: 1fr;
+    }
+}
