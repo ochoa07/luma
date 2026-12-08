@@ -214,3 +214,52 @@ export async function deleteSuggestionByUser(suggestionId, userId) {
         client.release();
     }
 }
+
+export async function findSuggestionForReviewEdit(suggestionId) {
+    const { rows } = await pool.query(
+        `SELECT id, title, message
+         FROM resource_suggestions
+         WHERE id = $1 AND status = 'under_review'`,
+        [suggestionId]
+    );
+
+    return rows[0] ?? null;
+}
+
+export async function editSuggestionDuringReview(
+    suggestionId,
+    reviewerId,
+    { title, message, originalTitle, originalMessage }
+) {
+    const { rowCount } = await pool.query(
+        `WITH updated_suggestion AS (
+            UPDATE resource_suggestions
+            SET title = $3,
+                message = $4
+            WHERE id = $1
+              AND status = 'under_review'
+              AND title = $5
+              AND message = $6
+            RETURNING id, status
+         )
+         INSERT INTO suggestion_status_history
+             (suggestion_id, changed_by, status, feedback)
+         SELECT id, $2, status,
+             'Reviewer corrected the wording.'
+             || E'\\nPrevious title: ' || $5
+             || E'\\nUpdated title: ' || $3
+             || E'\\nPrevious message: ' || $6
+             || E'\\nUpdated message: ' || $4
+         FROM updated_suggestion`,
+        [
+            suggestionId,
+            reviewerId,
+            title,
+            message,
+            originalTitle,
+            originalMessage,
+        ]
+    );
+
+    return rowCount > 0;
+}

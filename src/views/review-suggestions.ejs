@@ -79,6 +79,14 @@
                             <% } %>
 
                             <% if (suggestion.status === 'under_review') { %>
+                                <p>
+                                    <a
+                                        class="welcome-link welcome-link--secondary"
+                                        href="/review/suggestions/<%= suggestion.id %>/edit"
+                                    >
+                                        Edit wording
+                                    </a>
+                                </p>
                                 <form
                                     class="review-form"
                                     action="/review/suggestions/<%= suggestion.id %>/decision"

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'Edit suggestion wording | Luma'
+    }) %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <main class="welcome-screen suggestion-edit-screen">
+        <section
+            class="suggestion-edit-content"
+            aria-labelledby="page-title"
+        >
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
+            <h1 id="page-title">A little fine-tuning.</h1>
+
+            <p class="suggestion-edit-intro">
+                Fix spelling or punctuation, then continue your review.
+                Request changes if the member needs to revise the meaning.
+            </p>
+
+            <div class="suggestion-edit-card">
+                <span class="suggestion-edit-badge">
+                    Under review
+                </span>
+
+                <% if (error) { %>
+                    <p
+                        id="form-error"
+                        class="suggestion-edit-error"
+                        role="alert"
+                    >
+                        <%= error %>
+                    </p>
+                <% } %>
+
+                <form
+                    class="suggestion-edit-form"
+                    action="/review/suggestions/<%= suggestion.id %>/edit"
+                    method="post"
+                    <% if (error) { %>
+                        aria-describedby="form-error"
+                    <% } %>
+                >
+                    <input
+                        type="hidden"
+                        name="originalTitle"
+                        value="<%= originalTitle %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="originalMessage"
+                        value="<%= originalMessage %>"
+                    >
+
+                    <label for="title">Title</label>
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        value="<%= suggestion.title %>"
+                        maxlength="150"
+                        required
+                    >
+
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        maxlength="1000"
+                        required
+                    ><%= suggestion.message %></textarea>
+
+                    <p>
+                        Corrections will appear in the member’s
+                        suggestion history. The suggestion will
+                        stay under review.
+                    </p>
+
+                    <button
+                        class="suggestion-edit-submit"
+                        type="submit"
+                    >
+                        Save corrections
+                    </button>
+
+                    <a
+                        class="suggestion-edit-cancel"
+                        href="/review/suggestions"
+                    >
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
