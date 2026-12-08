@@ -4216,3 +4216,61 @@ a.wordmark {
 .checkin-screen .feeling-option input:checked + .feeling-card::before {
     content: none;
 }
+
+/* Gratitude writing prompts */
+
+.gratitude-prompts {
+    margin: 24px 0;
+    padding: 22px;
+    border: 1px solid #9682b6;
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        rgba(148, 197, 255, 0.1),
+        rgba(237, 165, 232, 0.1)
+    );
+    text-align: left;
+}
+
+.gratitude-prompt-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.gratitude-prompt-heading h2 {
+    margin: 0;
+    color: #f6f3ff;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.gratitude-prompt-button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #bba0d8;
+    border-radius: 12px;
+    background: #403154;
+    color: #f7e8ff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gratitude-prompt-button:hover {
+    background: #53406d;
+}
+
+.gratitude-prompt-button:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}
+
+.gratitude-prompts .gratitude-prompt-text {
+    margin: 18px 0 0;
+    color: #ded7f4;
+    line-height: 1.7;
+    text-align: left;
+}

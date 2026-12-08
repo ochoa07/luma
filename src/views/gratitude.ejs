@@ -27,6 +27,28 @@
 
             <div class="gratitude-writing">
                 <span class="gratitude-badge">A moment to remember</span>
+                <div class="gratitude-prompts" hidden>
+                    <div class="gratitude-prompt-heading">
+                        <h2 id="prompt-title">Need a little inspiration?</h2>
+
+                        <button
+                            class="gratitude-prompt-button"
+                            id="gratitude-prompt-button"
+                            type="button"
+                        >
+                            Give me an idea
+                        </button>
+                    </div>
+
+                    <p
+                        class="gratitude-prompt-text"
+                        id="gratitude-prompt"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
+                        A small question can help you get started.
+                    </p>
+                </div>
 
                 <form
                     class="signup-form check-in-form"
@@ -131,5 +153,6 @@
             </div>
         </section>
     </main>
+    <script src="/js/gratitude-prompts.js" defer></script>
 </body>
 </html>
