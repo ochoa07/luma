@@ -4274,3 +4274,30 @@ a.wordmark {
     line-height: 1.7;
     text-align: left;
 }
+
+/* Separate gratitude journal */
+
+.gratitude-journal-link {
+    display: flex;
+    justify-content: center;
+    margin: 28px 0;
+}
+
+.gratitude-entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.gratitude-entry-header .gratitude-badge {
+    margin: 0;
+}
+
+.gratitude-entry-date {
+    color: #cbc7e5;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}

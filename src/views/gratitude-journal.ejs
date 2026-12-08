@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', {
+        title: 'My gratitude journal | Luma'
+    }) %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <main class="welcome-screen gratitude-screen">
+        <section class="signup" aria-labelledby="journal-title">
+            <div class="glow-pair" aria-hidden="true">
+                <span class="glow glow-blue"></span>
+                <span class="glow glow-pink"></span>
+            </div>
+
+            <h1 id="journal-title">Your little moments of good.</h1>
+
+            <p class="gratitude-intro">
+                A collection of things you wanted to remember.
+            </p>
+
+            <div class="gratitude-journal-link">
+                <a
+                    class="welcome-link welcome-link--primary"
+                    href="/gratitude"
+                >
+                    Write a new entry
+                </a>
+            </div>
+
+            <% if (error) { %>
+                <p role="alert"><%= error %></p>
+            <% } %>
+
+            <section
+                class="gratitude-history"
+                aria-labelledby="past-entries-title"
+            >
+                <h2 id="past-entries-title">Your past entries</h2>
+
+                <% if (entries.length === 0) { %>
+                    <div class="gratitude-empty">
+                        <span aria-hidden="true">✧</span>
+                        <h3>Your journal starts here.</h3>
+                        <p>
+                            Write something you’re grateful for,
+                            and you’ll find it here.
+                        </p>
+                    </div>
+                <% } else { %>
+                    <ul class="gratitude-list" role="list">
+                        <% entries.forEach((entry) => { %>
+                            <li class="gratitude-card">
+                                <div class="gratitude-entry-header">
+                                    <span class="gratitude-badge">
+                                        A little good
+                                    </span>
+
+                                    <time
+                                        class="gratitude-entry-date"
+                                        datetime="<%= new Date(entry.created_at).toISOString() %>"
+                                    >
+                                        <%= new Date(entry.created_at).toLocaleString('en-US', {
+                                            timeZone: 'America/Denver',
+                                            month: 'short',
+                                            day: 'numeric',
+                                            year: 'numeric',
+                                            hour: 'numeric',
+                                            minute: '2-digit',
+                                            timeZoneName: 'short'
+                                        }) %>
+                                    </time>
+                                </div>
+
+                                <p class="gratitude-entry-text"><%= entry.entry_text %></p>
+
+                                <div class="gratitude-entry-actions">
+                                    <details class="gratitude-edit">
+                                        <summary>Edit</summary>
+
+                                        <form
+                                            class="signup-form check-in-form"
+                                            action="/gratitude/<%= entry.id %>/edit"
+                                            method="post"
+                                        >
+                                            <label for="entry-<%= entry.id %>">
+                                                Edit your entry
+                                            </label>
+
+                                            <textarea
+                                                id="entry-<%= entry.id %>"
+                                                name="entry"
+                                                rows="3"
+                                                maxlength="500"
+                                                required
+                                            ><%= entry.entry_text %></textarea>
+
+                                            <button
+                                                class="gratitude-save"
+                                                type="submit"
+                                            >
+                                                Save changes
+                                            </button>
+                                        </form>
+                                    </details>
+
+                                    <details class="gratitude-delete">
+                                        <summary>Delete</summary>
+
+                                        <form
+                                            class="gratitude-delete-form"
+                                            action="/gratitude/<%= entry.id %>/delete"
+                                            method="post"
+                                        >
+                                            <p>Delete this entry?</p>
+
+                                            <button
+                                                class="gratitude-delete-button"
+                                                type="submit"
+                                            >
+                                                Yes, delete entry
+                                            </button>
+                                        </form>
+                                    </details>
+                                </div>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+            </section>
+
+            <div class="gratitude-home">
+                <a href="/gratitude">← Back to writing</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
