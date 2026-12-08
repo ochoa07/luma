@@ -39,6 +39,10 @@
                 aria-labelledby="past-entries-title"
             >
                 <h2 id="past-entries-title">Your past entries</h2>
+                <p class="journal-moment-count">
+                    <%= entries.length %>
+                    <%= entries.length === 1 ? 'moment saved' : 'moments saved' %>
+                </p>
 
                 <% if (entries.length === 0) { %>
                     <div class="gratitude-empty">
@@ -54,23 +58,31 @@
                         <% entries.forEach((entry) => { %>
                             <li class="gratitude-card">
                                 <div class="gratitude-entry-header">
-                                    <span class="gratitude-badge">
-                                        A little good
-                                    </span>
-
                                     <time
                                         class="gratitude-entry-date"
                                         datetime="<%= new Date(entry.created_at).toISOString() %>"
                                     >
-                                        <%= new Date(entry.created_at).toLocaleString('en-US', {
-                                            timeZone: 'America/Denver',
-                                            month: 'short',
-                                            day: 'numeric',
-                                            year: 'numeric',
-                                            hour: 'numeric',
-                                            minute: '2-digit',
-                                            timeZoneName: 'short'
-                                        }) %>
+                                        <span class="journal-date-main">
+                                            <%= new Date(entry.created_at).toLocaleDateString('en-US', {
+                                                timeZone: 'America/Denver',
+                                                month: 'long',
+                                                day: 'numeric'
+                                            }) %>
+                                        </span>
+
+                                        <span class="journal-date-detail">
+                                            <%= new Date(entry.created_at).toLocaleDateString('en-US', {
+                                                timeZone: 'America/Denver',
+                                                year: 'numeric'
+                                            }) %>
+                                            ·
+                                            <%= new Date(entry.created_at).toLocaleTimeString('en-US', {
+                                                timeZone: 'America/Denver',
+                                                hour: 'numeric',
+                                                minute: '2-digit',
+                                                timeZoneName: 'short'
+                                            }) %>
+                                        </span>
                                     </time>
                                 </div>
 

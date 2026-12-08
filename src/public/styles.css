@@ -4420,3 +4420,87 @@ a.wordmark {
         padding: 22px 20px;
     }
 }
+
+/* Softer, narrower journal cards */
+
+.journal-screen .gratitude-history {
+    width: min(100%, 760px);
+    margin-inline: auto;
+}
+
+.journal-screen .journal-moment-count {
+    margin: 8px 0 26px;
+    color: #c9c2df;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.journal-screen .gratitude-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 26px 30px;
+    border: 1px solid rgba(203, 183, 241, 0.3);
+    border-left: 3px solid #b8a0eb;
+    border-radius: 20px;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(192, 153, 255, 0.09)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(5, 8, 25, 0.08);
+}
+
+.journal-screen .gratitude-entry-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.journal-screen .journal-date-main {
+    color: #e5d5ff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+.journal-screen .journal-date-detail {
+    color: #bfb7d5;
+    font-size: 0.8rem;
+}
+
+.journal-screen .gratitude-entry-text {
+    margin: 22px 0;
+    color: #f6f1ff;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.journal-screen .gratitude-entry-actions {
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(221, 209, 248, 0.12);
+}
+
+.journal-screen .gratitude-entry-actions summary {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-color: transparent;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+.journal-screen .gratitude-edit summary {
+    color: #c5e1ff;
+}
+
+.journal-screen .gratitude-delete summary {
+    color: #efbfd5;
+}
+
+@media (max-width: 600px) {
+    .journal-screen .gratitude-card {
+        padding: 22px;
+    }
+}
