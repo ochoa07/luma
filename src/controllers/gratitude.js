@@ -14,13 +14,73 @@ export function showGratitude(req, res) {
 }
 
 export async function showJournal(req, res) {
-    const { rows: entries } = await listEntries(req.session.userId);
+    const search = typeof req.query.search === 'string'
+        ? req.query.search.trim()
+        : '';
+
+    const startDate = typeof req.query.startDate === 'string'
+        ? req.query.startDate
+        : '';
+
+    const endDate = typeof req.query.endDate === 'string'
+        ? req.query.endDate
+        : '';
+
+    function isValidDate(value) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            return false;
+        }
+
+        if (value.startsWith('0000')) {
+            return false;
+        }
+
+        const date = new Date(`${value}T00:00:00Z`);
+
+        return (
+            !Number.isNaN(date.getTime()) &&
+            date.toISOString().slice(0, 10) === value
+        );
+    }
+
+    let filterError = null;
+
+    if (search.length > 100) {
+        filterError = 'Keep your search to 100 characters or fewer.';
+    } else if (
+        (startDate && !isValidDate(startDate)) ||
+        (endDate && !isValidDate(endDate))
+    ) {
+        filterError = 'Choose valid start and end dates.';
+    } else if (startDate && endDate && startDate > endDate) {
+        filterError = 'The start date must be before or on the end date.';
+    }
+
+    let entries = [];
+
+    if (!filterError) {
+        const result = await listEntries(req.session.userId, {
+            search,
+            startDate,
+            endDate,
+        });
+
+        entries = result.rows;
+    }
 
     const error = req.query.invalid === '1'
         ? 'Write between 1 and 500 characters before saving changes.'
         : null;
 
-    return res.render('gratitude-journal', { entries, error });
+    return res.status(filterError ? 400 : 200).render(
+        'gratitude-journal',
+        {
+            entries,
+            error,
+            filterError,
+            filters: { search, startDate, endDate },
+        }
+    );
 }
 
 export async function addEntry(req, res) {

@@ -39,19 +39,115 @@
                 aria-labelledby="past-entries-title"
             >
                 <h2 id="past-entries-title">Your past entries</h2>
-                <p class="journal-moment-count">
-                    <%= entries.length %>
-                    <%= entries.length === 1 ? 'moment saved' : 'moments saved' %>
-                </p>
+                <form
+                    class="journal-filters"
+                    action="/gratitude/journal"
+                    method="get"
+                    aria-label="Search and filter journal entries"
+                    <% if (filterError) { %>
+                        aria-describedby="journal-filter-error"
+                    <% } %>
+                >
+                    <label for="journal-search">Find a moment</label>
 
-                <% if (entries.length === 0) { %>
+                    <input
+                        id="journal-search"
+                        name="search"
+                        type="search"
+                        value="<%= filters.search %>"
+                        maxlength="100"
+                        placeholder="Search your entries…"
+                    >
+
+                    <div class="journal-date-filters">
+                        <div>
+                            <label for="journal-start">From</label>
+
+                            <input
+                                id="journal-start"
+                                name="startDate"
+                                type="date"
+                                value="<%= filters.startDate %>"
+                                min="0001-01-01"
+                                max="9999-12-31"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="journal-end">Through</label>
+
+                            <input
+                                id="journal-end"
+                                name="endDate"
+                                type="date"
+                                value="<%= filters.endDate %>"
+                                min="0001-01-01"
+                                max="9999-12-31"
+                            >
+                        </div>
+                    </div>
+
+                    <p class="journal-filter-hint">
+                        Dates use Mountain Time. You can leave either date blank.
+                    </p>
+
+                    <div class="journal-filter-actions">
+                        <button class="library-save" type="submit">
+                            Find entries
+                        </button>
+
+                        <% if (
+                            filters.search ||
+                            filters.startDate ||
+                            filters.endDate
+                        ) { %>
+                            <a class="library-clear" href="/gratitude/journal">
+                                Clear all
+                            </a>
+                        <% } %>
+                    </div>
+                </form>
+
+                <% if (filterError) { %>
+                    <p
+                        id="journal-filter-error"
+                        class="library-search-error"
+                        role="alert"
+                    >
+                        <%= filterError %>
+                    </p>
+                <% } %>
+
+                <% if (!filterError) { %>
+                    <p class="journal-moment-count">
+                        <%= entries.length %>
+                        <%= entries.length === 1 ? 'moment shown' : 'moments shown' %>
+                    </p>
+                <% } %>
+
+                <% if (filterError) { %>
+                    <p>Adjust your search or dates and try again.</p>
+                <% } else if (entries.length === 0) { %>
                     <div class="gratitude-empty">
                         <span aria-hidden="true">✧</span>
-                        <h3>Your journal starts here.</h3>
-                        <p>
-                            Write something you’re grateful for,
-                            and you’ll find it here.
-                        </p>
+
+                        <% if (
+                            filters.search ||
+                            filters.startDate ||
+                            filters.endDate
+                        ) { %>
+                            <h3>No matching moments.</h3>
+                            <p>
+                                Try another word, change your dates,
+                                or clear all to see your journal.
+                            </p>
+                        <% } else { %>
+                            <h3>Your journal starts here.</h3>
+                            <p>
+                                Write something you’re grateful for,
+                                and you’ll find it here.
+                            </p>
+                        <% } %>
                     </div>
                 <% } else { %>
                     <ul class="gratitude-list" role="list">

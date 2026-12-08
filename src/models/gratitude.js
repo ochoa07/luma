@@ -1,12 +1,38 @@
 import { pool } from '../db.js';
 
-export function listEntries(userId) {
+export function listEntries(
+    userId,
+    { search = '', startDate = '', endDate = '' } = {}
+) {
     return pool.query(
         `SELECT id, entry_text, created_at
          FROM gratitude_entries
          WHERE user_id = $1
+           AND (
+               $2 = ''
+               OR strpos(lower(entry_text), lower($2)) > 0
+           )
+           AND (
+               $3::date IS NULL
+               OR created_at >= (
+                   $3::date::timestamp
+                   AT TIME ZONE 'America/Denver'
+               )
+           )
+           AND (
+               $4::date IS NULL
+               OR created_at < (
+                   ($4::date + 1)::timestamp
+                   AT TIME ZONE 'America/Denver'
+               )
+           )
          ORDER BY created_at DESC, id DESC`,
-        [userId]
+        [
+            userId,
+            search,
+            startDate || null,
+            endDate || null,
+        ]
     );
 }
 
