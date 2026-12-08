@@ -1,3 +1,26 @@
+<%
+    const selectedFilters =
+        typeof filters !== 'undefined'
+            ? filters
+            : { status: '', topic: '', resourceType: '' };
+
+    const hasFilters = Boolean(
+        selectedFilters.status ||
+        selectedFilters.topic ||
+        selectedFilters.resourceType
+    );
+
+    const reviewTopics = [
+        'Peace',
+        'Hope',
+        'Strength',
+        'Feeling loved',
+        'Direction',
+        'Just something encouraging'
+    ];
+
+    const reviewTypes = ['Scripture', 'Quote', 'Conference talk'];
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,12 +43,114 @@
             <p class="review-intro">
                 Help make the messages shared here thoughtful and encouraging.
             </p>
+            <form
+                class="review-filters"
+                action="/review/suggestions"
+                method="get"
+                aria-label="Filter review suggestions"
+            >
+                <div class="review-filter-fields">
+                    <div>
+                        <label for="review-status">Status</label>
+
+                        <select id="review-status" name="status">
+                            <option value="">All waiting suggestions</option>
+
+                            <option
+                                value="submitted"
+                                <%= selectedFilters.status === 'submitted'
+                                    ? 'selected'
+                                    : '' %>
+                            >
+                                Submitted
+                            </option>
+
+                            <option
+                                value="under_review"
+                                <%= selectedFilters.status === 'under_review'
+                                    ? 'selected'
+                                    : '' %>
+                            >
+                                Under review
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="review-topic">Topic</label>
+
+                        <select id="review-topic" name="topic">
+                            <option value="">All topics</option>
+
+                            <% reviewTopics.forEach((topic) => { %>
+                                <option
+                                    value="<%= topic %>"
+                                    <%= selectedFilters.topic === topic
+                                        ? 'selected'
+                                        : '' %>
+                                >
+                                    <%= topic %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="review-type">Resource type</label>
+
+                        <select id="review-type" name="resourceType">
+                            <option value="">All types</option>
+
+                            <% reviewTypes.forEach((type) => { %>
+                                <option
+                                    value="<%= type %>"
+                                    <%= selectedFilters.resourceType === type
+                                        ? 'selected'
+                                        : '' %>
+                                >
+                                    <%= type %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="review-filter-actions">
+                    <button class="welcome-link welcome-link--primary" type="submit">
+                        Apply filters
+                    </button>
+
+                    <% if (hasFilters) { %>
+                        <a
+                            class="welcome-link welcome-link--secondary"
+                            href="/review/suggestions"
+                        >
+                            Clear filters
+                        </a>
+                    <% } %>
+                </div>
+            </form>
+
+            <p class="review-result-count">
+                <%= suggestions.length %>
+                <%= suggestions.length === 1 ? 'suggestion' : 'suggestions' %>
+                shown
+            </p>
 
             <% if (suggestions.length === 0) { %>
                 <div class="review-empty">
                     <span aria-hidden="true">✧</span>
-                    <h2>You’re all caught up.</h2>
-                    <p>No suggestions are waiting for review.</p>
+
+                    <% if (hasFilters) { %>
+                        <h2>No matching suggestions.</h2>
+                        <p>
+                            Try different filters or clear them
+                            to see the full review queue.
+                        </p>
+                    <% } else { %>
+                        <h2>You’re all caught up.</h2>
+                        <p>No suggestions are waiting for review.</p>
+                    <% } %>
                 </div>
             <% } else { %>
                 <ul class="review-list" role="list">

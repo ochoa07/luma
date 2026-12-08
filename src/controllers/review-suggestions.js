@@ -7,13 +7,53 @@ import {
 } from '../models/suggestions.js';
 
 export async function showReviewQueue(req, res) {
-    const suggestions = await listSuggestionsForReview();
+    const allowedStatuses = ['submitted', 'under_review'];
+
+    const allowedTopics = [
+        'Peace',
+        'Hope',
+        'Strength',
+        'Feeling loved',
+        'Direction',
+        'Just something encouraging',
+    ];
+
+    const allowedTypes = ['Scripture', 'Quote', 'Conference talk'];
+
+    const status = typeof req.query.status === 'string'
+        ? req.query.status
+        : '';
+
+    const topic = typeof req.query.topic === 'string'
+        ? req.query.topic
+        : '';
+
+    const resourceType = typeof req.query.resourceType === 'string'
+        ? req.query.resourceType
+        : '';
+
+    if (
+        (status && !allowedStatuses.includes(status)) ||
+        (topic && !allowedTopics.includes(topic)) ||
+        (resourceType && !allowedTypes.includes(resourceType))
+    ) {
+        return res.status(400).render('error', {
+            message: 'Choose review filters from the options provided.',
+        });
+    }
+
+    const suggestions = await listSuggestionsForReview({
+        status,
+        topic,
+        resourceType,
+    });
 
     return res.render('review-suggestions', {
         suggestions,
         reviewError: null,
         feedbackValue: '',
         errorSuggestionId: null,
+        filters: { status, topic, resourceType },
     });
 }
 

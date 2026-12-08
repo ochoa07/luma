@@ -86,12 +86,20 @@ export async function resubmitSuggestion(
     return rowCount > 0;
 }
 
-export async function listSuggestionsForReview() {
+export async function listSuggestionsForReview({
+    status = '',
+    topic = '',
+    resourceType = '',
+} = {}) {
     const { rows } = await pool.query(
         `SELECT id, title, message, topic, resource_type, status
          FROM resource_suggestions
          WHERE status IN ('submitted', 'under_review')
-         ORDER BY created_at, id`
+           AND ($1 = '' OR status = $1)
+           AND ($2 = '' OR topic = $2)
+           AND ($3 = '' OR resource_type = $3)
+         ORDER BY created_at, id`,
+        [status, topic, resourceType]
     );
 
     return rows;
