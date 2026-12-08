@@ -4212,3 +4212,7 @@ a.wordmark {
         grid-template-columns: 1fr;
     }
 }
+/* Hide the old check mark on feeling cards */
+.checkin-screen .feeling-option input:checked + .feeling-card::before {
+    content: none;
+}
