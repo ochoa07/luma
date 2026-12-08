@@ -4301,3 +4301,122 @@ a.wordmark {
     font-size: 0.9rem;
     line-height: 1.6;
 }
+
+/* Journal entry styling */
+
+.journal-screen .gratitude-list {
+    display: grid;
+    gap: 20px;
+}
+
+.journal-screen .gratitude-card {
+    position: relative;
+    padding: 26px 30px;
+    border: 1px solid rgba(185, 169, 225, 0.3);
+    border-left: 4px solid #b8a0eb;
+    border-radius: 8px 20px 20px 8px;
+    background: linear-gradient(
+        115deg,
+        rgba(35, 42, 72, 0.95),
+        rgba(48, 39, 76, 0.8)
+    );
+    box-shadow: 0 8px 24px rgba(5, 8, 25, 0.12);
+    text-align: left;
+}
+
+.journal-screen .gratitude-entry-header {
+    justify-content: flex-start;
+    margin-bottom: 16px;
+}
+
+/* The date replaces the repeated "A little good" badge. */
+.journal-screen .gratitude-entry-header .gratitude-badge {
+    display: none;
+}
+
+.journal-screen .gratitude-entry-date {
+    color: #c3bbda;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+
+.journal-screen .gratitude-entry-text {
+    margin: 0 0 22px;
+    color: #f6f1ff;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.journal-screen .gratitude-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.journal-screen .gratitude-entry-actions > details {
+    min-width: 0;
+    margin: 0;
+}
+
+.journal-screen .gratitude-entry-actions summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    border: 1px solid rgba(160, 192, 226, 0.35);
+    border-radius: 10px;
+    background: rgba(120, 170, 220, 0.08);
+    color: #d5e8ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+}
+
+.journal-screen .gratitude-entry-actions summary::-webkit-details-marker {
+    display: none;
+}
+
+.journal-screen .gratitude-entry-actions summary::before,
+.journal-screen .gratitude-entry-actions summary::after {
+    content: none;
+}
+
+.journal-screen .gratitude-delete summary {
+    border-color: rgba(224, 153, 185, 0.35);
+    background: rgba(220, 130, 170, 0.07);
+    color: #edbfd2;
+}
+
+.journal-screen .gratitude-edit summary:hover {
+    background: rgba(120, 170, 220, 0.18);
+}
+
+.journal-screen .gratitude-delete summary:hover {
+    background: rgba(220, 130, 170, 0.17);
+}
+
+.journal-screen .gratitude-entry-actions summary:focus-visible {
+    outline: 3px solid #b9d9ff;
+    outline-offset: 4px;
+}
+
+.journal-screen .gratitude-entry-actions > details[open] {
+    flex-basis: 100%;
+}
+
+.journal-screen .gratitude-entry-actions details[open] > form {
+    margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .journal-screen .gratitude-card {
+        padding: 22px 20px;
+    }
+}
