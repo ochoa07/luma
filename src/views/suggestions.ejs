@@ -170,6 +170,28 @@
                 aria-labelledby="my-suggestions-title"
             >
                 <h2 id="my-suggestions-title">My suggestions</h2>
+                <% if (unreadSuggestionCount > 0) { %>
+                    <div class="suggestion-updates">
+                        <p role="status">
+                            <strong>
+                                <%= unreadSuggestionCount %>
+                                <%= unreadSuggestionCount === 1
+                                    ? 'suggestion has'
+                                    : 'suggestions have' %>
+                                new updates.
+                            </strong>
+
+                            Open View history below to read feedback
+                            and status changes.
+                        </p>
+
+                        <form action="/suggestions/updates/read" method="post">
+                            <button class="suggestion-mark-read" type="submit">
+                                Mark all updates as read
+                            </button>
+                        </form>
+                    </div>
+                <% } %>
 
                 <% if (suggestions.length === 0) { %>
                     <div class="suggestions-empty">

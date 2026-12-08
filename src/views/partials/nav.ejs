@@ -53,7 +53,24 @@
                         <% if (isActive('/suggestions')) { %>
                             aria-current="page"
                         <% } %>
-                    >My suggestions</a>
+                    >
+                        My suggestions
+
+                        <% if (unreadSuggestionCount > 0) { %>
+                            <span class="suggestion-unread-badge">
+                                <span aria-hidden="true">
+                                    <%= unreadSuggestionCount %>
+                                </span>
+
+                                <span class="suggestion-update-sr">
+                                    — <%= unreadSuggestionCount %>
+                                    <%= unreadSuggestionCount === 1
+                                        ? 'suggestion has unread updates'
+                                        : 'suggestions have unread updates' %>
+                                </span>
+                            </span>
+                        <% } %>
+                    </a>
                 </li>
 
                 <% if (

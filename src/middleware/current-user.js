@@ -1,7 +1,11 @@
 import { findUserRoleById } from '../models/users.js';
+import {
+    countUnreadSuggestionUpdates,
+} from '../models/suggestions.js';
 
 export async function currentUser(req, res, next) {
     res.locals.currentUser = null;
+    res.locals.unreadSuggestionCount = 0;
 
     if (req.session.userId) {
         const role = await findUserRoleById(req.session.userId);
@@ -12,6 +16,9 @@ export async function currentUser(req, res, next) {
                 firstName: req.session.firstName,
                 role,
             };
+
+            res.locals.unreadSuggestionCount =
+                await countUnreadSuggestionUpdates(req.session.userId);
         }
     }
 

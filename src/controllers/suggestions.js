@@ -5,6 +5,7 @@ import {
     resubmitSuggestion,
     deleteSuggestionByUser,
     findSuggestionDuplicates,
+    markSuggestionUpdatesRead,
 } from '../models/suggestions.js';
 
 export function createSuggestionsController({ topics, types }) {
@@ -198,11 +199,18 @@ export function createSuggestionsController({ topics, types }) {
         return res.redirect(303, '/suggestions');
     }
 
+    async function markUpdatesRead(req, res) {
+        await markSuggestionUpdatesRead(req.session.userId);
+
+        return res.redirect(303, '/suggestions');
+    }
+
     return {
         showSuggestions,
         submitSuggestion,
         showEditSuggestion,
         submitSuggestionEdit,
         deleteSuggestion,
+        markUpdatesRead,
     };
 }

@@ -295,3 +295,46 @@ export async function findSuggestionDuplicates(userId, title) {
 
     return rows;
 }
+
+export async function countUnreadSuggestionUpdates(userId) {
+    const { rows } = await pool.query(
+        `SELECT COUNT(*)::integer AS count
+         FROM resource_suggestions AS s
+         WHERE s.user_id = $1
+           AND EXISTS (
+               SELECT 1
+               FROM suggestion_status_history AS h
+               WHERE h.suggestion_id = s.id
+                 AND h.id > s.last_read_history_id
+                 AND h.changed_by IS DISTINCT FROM s.user_id
+                 AND (
+                     h.feedback IS NOT NULL
+                     OR h.status IN (
+                         'needs_changes',
+                         'approved',
+                         'rejected',
+                         'published'
+                     )
+                 )
+           )`,
+        [userId]
+    );
+
+    return rows[0].count;
+}
+
+export async function markSuggestionUpdatesRead(userId) {
+    await pool.query(
+        `UPDATE resource_suggestions AS s
+         SET last_read_history_id = COALESCE(
+             (
+                 SELECT MAX(h.id)
+                 FROM suggestion_status_history AS h
+                 WHERE h.suggestion_id = s.id
+             ),
+             0
+         )
+         WHERE s.user_id = $1`,
+        [userId]
+    );
+}
