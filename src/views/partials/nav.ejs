@@ -1,9 +1,21 @@
 <%
-    const activePath =
-        typeof currentPath === 'string' ? currentPath : '';
+    const path = typeof currentPath === 'string' ? currentPath : '';
+    const isActive = (url) => path === url || path.startsWith(url + '/');
+    const unread = typeof unreadSuggestionCount === 'number'
+        ? unreadSuggestionCount
+        : 0;
 
-    const isActive = (path) =>
-        activePath === path || activePath.startsWith(path + '/');
+    const links = currentUser
+        ? [
+            ['/check-in', 'Check in', path === '/check-in'],
+            ['/check-in/comfort', 'Comfort', isActive('/check-in/comfort')],
+            ['/gratitude', 'Journal', isActive('/gratitude')],
+            ['/resources', 'Resources', isActive('/resources') || isActive('/saved')],
+        ]
+        : [
+            ['/signin', 'Sign in', isActive('/signin')],
+            ['/signup', 'Create account', isActive('/signup')],
+        ];
 %>
 
 <header class="site-header">
@@ -11,117 +23,66 @@
 
     <nav aria-label="Main navigation">
         <ul class="site-nav">
-            <% if (currentUser) { %>
+            <% for (const [url, label, active] of links) { %>
                 <li>
-                    <a
-                        href="/check-in"
-                        <% if (isActive('/check-in')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Check in</a>
-                </li>
-
-                <li>
-                    <a
-                        href="/gratitude"
-                        <% if (isActive('/gratitude')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Gratitude</a>
-                </li>
-
-                <li>
-                    <a
-                        href="/saved"
-                        <% if (isActive('/saved')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Saved messages</a>
-                </li>
-                <li>
-                    <a
-                        href="/resources"
-                        <% if (isActive('/resources')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Explore resources</a>
-                </li>
-
-                <li>
-                    <a
-                        href="/suggestions"
-                        <% if (isActive('/suggestions')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >
-                        My suggestions
-
-                        <% if (unreadSuggestionCount > 0) { %>
-                            <span class="suggestion-unread-badge">
-                                <span aria-hidden="true">
-                                    <%= unreadSuggestionCount %>
-                                </span>
-
-                                <span class="suggestion-update-sr">
-                                    — <%= unreadSuggestionCount %>
-                                    <%= unreadSuggestionCount === 1
-                                        ? 'suggestion has unread updates'
-                                        : 'suggestions have unread updates' %>
-                                </span>
-                            </span>
-                        <% } %>
+                    <a href="<%= url %>"<% if (active) { %> aria-current="page"<% } %>>
+                        <%= label %>
                     </a>
-                </li>
-
-                <% if (
-                    currentUser.role === 'contributor' ||
-                    currentUser.role === 'admin'
-                ) { %>
-                    <li>
-                        <a
-                            href="/review/suggestions"
-                            <% if (isActive('/review/suggestions')) { %>
-                                aria-current="page"
-                            <% } %>
-                        >Review suggestions</a>
-                    </li>
-                <% } %>
-
-                <% if (currentUser.role === 'admin') { %>
-                    <li>
-                        <a
-                            href="/admin"
-                            <% if (isActive('/admin')) { %>
-                                aria-current="page"
-                            <% } %>
-                        >Admin</a>
-                    </li>
-                <% } %>
-
-                <li>
-                    <form action="/signout" method="post">
-                        <button type="submit">Sign out</button>
-                    </form>
-                </li>
-            <% } else { %>
-                <li>
-                    <a
-                        href="/signin"
-                        <% if (isActive('/signin')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Sign in</a>
-                </li>
-
-                <li>
-                    <a
-                        href="/signup"
-                        <% if (isActive('/signup')) { %>
-                            aria-current="page"
-                        <% } %>
-                    >Create account</a>
                 </li>
             <% } %>
         </ul>
     </nav>
+
+    <% if (currentUser) { %>
+        <div class="header-tools">
+            <a
+                class="header-icon"
+                href="/suggestions"
+                aria-label="My suggestions<%= unread > 0 ? ', ' + unread + ' unread updates' : '' %>"
+                <% if (isActive('/suggestions')) { %>aria-current="page"<% } %>
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+                </svg>
+                <% if (unread > 0) { %>
+                    <span class="header-count" aria-hidden="true"><%= unread %></span>
+                <% } %>
+            </a>
+
+            <details class="header-account">
+                <summary class="header-icon" aria-label="Account menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                        <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+                    </svg>
+                </summary>
+
+                <div class="header-menu">
+                    <a href="/saved"<% if (isActive('/saved')) { %> aria-current="page"<% } %>>
+                        Saved resources
+                    </a>
+                    <a href="/suggestions"<% if (isActive('/suggestions')) { %> aria-current="page"<% } %>>
+                        My suggestions
+                    </a>
+
+                    <% if (['contributor', 'admin'].includes(currentUser.role)) { %>
+                        <a href="/review/suggestions"<% if (isActive('/review/suggestions')) { %> aria-current="page"<% } %>>
+                            Review suggestions
+                        </a>
+                    <% } %>
+
+                    <% if (currentUser.role === 'admin') { %>
+                        <a href="/admin"<% if (isActive('/admin')) { %> aria-current="page"<% } %>>
+                            Admin
+                        </a>
+                    <% } %>
+
+                    <form action="/signout" method="post">
+                        <button type="submit">Sign out</button>
+                    </form>
+                </div>
+            </details>
+        </div>
+    <% } %>
 </header>

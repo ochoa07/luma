@@ -1,10 +1,12 @@
 import { findComfortResource } from '../models/resources.js';
 
-const feelings = [
+const feelings = ['Calm', 'Tired', 'Worried', 'Hopeful'];
+
+const acceptedFeelings = [
+    ...feelings,
     'Stressed',
     'Sad',
     'Lonely',
-    'Hopeful',
     'Grateful',
     'Not sure',
 ];
@@ -30,7 +32,7 @@ export function createCheckInController({ topics, types }) {
             if (
                 typeof reflection !== 'string' ||
                 reflection.length > 500 ||
-                selected.some((feeling) => !feelings.includes(feeling))
+                selected.some((feeling) => !acceptedFeelings.includes(feeling))
             ) {
                 return res.status(400).render('check-in', {
                     feelings,

@@ -5,12 +5,16 @@ import {
     removeEntry,
 } from '../models/gratitude.js';
 
-export function showGratitude(req, res) {
+export async function showGratitude(req, res) {
     const error = req.query.invalid === '1'
         ? 'Write between 1 and 500 characters before saving.'
         : null;
 
-    return res.render('gratitude', { error });
+    const { rows: recentEntries } = await listEntries(req.session.userId, {
+        limit: 2,
+    });
+
+    return res.render('gratitude', { error, recentEntries });
 }
 
 export async function showJournal(req, res) {
@@ -27,11 +31,7 @@ export async function showJournal(req, res) {
         : '';
 
     function isValidDate(value) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-            return false;
-        }
-
-        if (value.startsWith('0000')) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) {
             return false;
         }
 
@@ -72,15 +72,12 @@ export async function showJournal(req, res) {
         ? 'Write between 1 and 500 characters before saving changes.'
         : null;
 
-    return res.status(filterError ? 400 : 200).render(
-        'gratitude-journal',
-        {
-            entries,
-            error,
-            filterError,
-            filters: { search, startDate, endDate },
-        }
-    );
+    return res.status(filterError ? 400 : 200).render('gratitude-journal', {
+        entries,
+        error,
+        filterError,
+        filters: { search, startDate, endDate },
+    });
 }
 
 export async function addEntry(req, res) {
@@ -93,13 +90,11 @@ export async function addEntry(req, res) {
     }
 
     await insertEntry(req.session.userId, entry);
-
-    return res.redirect(303, '/gratitude/journal');
+    return res.redirect(303, '/gratitude');
 }
 
 export async function editEntry(req, res) {
     const id = Number(req.params.id);
-
     const entry = typeof req.body?.entry === 'string'
         ? req.body.entry.trim()
         : '';

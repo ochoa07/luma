@@ -10,69 +10,85 @@
 
     <main class="welcome-screen gratitude-screen">
         <section class="signup" aria-labelledby="gratitude-title">
-            <div class="glow-pair" aria-hidden="true">
-                <span class="glow glow-blue"></span>
-                <span class="glow glow-pink"></span>
-            </div>
-
-            <h1 id="gratitude-title">What’s something good from today?</h1>
-
+            <h1 id="gratitude-title">Gratitude journal</h1>
             <p class="gratitude-intro">
-                A person, a moment, or something small. It all counts.
+                Notice and record what you’re grateful for, big or small.
             </p>
 
             <% if (error) { %>
                 <p role="alert"><%= error %></p>
             <% } %>
 
-            <div class="gratitude-writing">
-                <span class="gratitude-badge">A moment to remember</span>
+            <div class="sunset-journal">
+                <div class="gratitude-writing">
+                    <h2>Write a new entry</h2>
 
-                <div class="gratitude-prompts" hidden>
-                    <div class="gratitude-prompt-heading">
-                        <h2 id="prompt-title">
-                            Need a little inspiration?
-                        </h2>
+                    <div class="gratitude-prompts" hidden>
+                        <div class="gratitude-prompt-heading">
+                            <h2 id="prompt-title">Need a little inspiration?</h2>
 
-                        <button
-                            class="gratitude-prompt-button"
-                            id="gratitude-prompt-button"
-                            type="button"
+                            <button
+                                class="gratitude-prompt-button"
+                                id="gratitude-prompt-button"
+                                type="button"
+                            >
+                                Give me an idea
+                            </button>
+                        </div>
+
+                        <p
+                            class="gratitude-prompt-text"
+                            id="gratitude-prompt"
+                            aria-live="polite"
+                            aria-atomic="true"
                         >
-                            Give me an idea
-                        </button>
+                            A small question can help you get started.
+                        </p>
                     </div>
 
-                    <p
-                        class="gratitude-prompt-text"
-                        id="gratitude-prompt"
-                        aria-live="polite"
-                        aria-atomic="true"
+                    <form
+                        class="signup-form check-in-form"
+                        action="/gratitude"
+                        method="post"
                     >
-                        A small question can help you get started.
-                    </p>
+                        <label for="entry">Your entry</label>
+                        <textarea
+                            id="entry"
+                            name="entry"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Today, I’m grateful for…"
+                            required
+                        ></textarea>
+
+                        <button class="gratitude-save" type="submit">
+                            Save entry
+                        </button>
+                    </form>
                 </div>
 
-                <form
-                    class="signup-form check-in-form"
-                    action="/gratitude"
-                    method="post"
-                >
-                    <label for="entry">Your entry</label>
+                <section class="sunset-recent" aria-labelledby="recent-title">
+                    <h2 id="recent-title">Recent entries</h2>
 
-                    <textarea
-                        id="entry"
-                        name="entry"
-                        rows="4"
-                        maxlength="500"
-                        placeholder="Today, I’m grateful for…"
-                        required
-                    ></textarea>
+                    <% if (recentEntries.length === 0) { %>
+                        <p>Your first entry will show up here.</p>
+                    <% } %>
 
-                    <button class="gratitude-save" type="submit">
-                        Save entry
-                    </button>
-                </form>
+                    <% for (const entry of recentEntries) { %>
+                        <% const date = new Date(entry.created_at); %>
+                        <article class="gratitude-card">
+                            <time datetime="<%= date.toISOString() %>">
+                                <%= date.toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric',
+                                    timeZone: 'America/Denver',
+                                }) %>
+                            </time>
+                            <p><%= entry.entry_text %></p>
+                        </article>
+                    <% } %>
+                </section>
             </div>
 
             <div class="gratitude-journal-link">
@@ -89,8 +105,8 @@
             </div>
         </section>
     </main>
-    <%- include('partials/footer') %>
 
+    <%- include('partials/footer') %>
     <script src="/js/gratitude-prompts.js" defer></script>
 </body>
 </html>

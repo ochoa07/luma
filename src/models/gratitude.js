@@ -2,7 +2,7 @@ import { pool } from '../db.js';
 
 export function listEntries(
     userId,
-    { search = '', startDate = '', endDate = '' } = {}
+    { search = '', startDate = '', endDate = '', limit = null } = {}
 ) {
     return pool.query(
         `SELECT id, entry_text, created_at
@@ -15,24 +15,18 @@ export function listEntries(
            AND (
                $3::date IS NULL
                OR created_at >= (
-                   $3::date::timestamp
-                   AT TIME ZONE 'America/Denver'
+                   $3::date::timestamp AT TIME ZONE 'America/Denver'
                )
            )
            AND (
                $4::date IS NULL
                OR created_at < (
-                   ($4::date + 1)::timestamp
-                   AT TIME ZONE 'America/Denver'
+                   ($4::date + 1)::timestamp AT TIME ZONE 'America/Denver'
                )
            )
-         ORDER BY created_at DESC, id DESC`,
-        [
-            userId,
-            search,
-            startDate || null,
-            endDate || null,
-        ]
+         ORDER BY created_at DESC, id DESC
+         LIMIT $5`,
+        [userId, search, startDate || null, endDate || null, limit]
     );
 }
 

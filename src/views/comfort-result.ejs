@@ -18,9 +18,9 @@
                 <span class="glow glow-pink"></span>
             </div>
 
-            <h1 id="comfort-heading">A little comfort for you.</h1>
+            <h1 id="comfort-heading">A moment of comfort</h1>
             <p class="comfort-result-intro">
-                Take your time with these words.
+                A short passage to bring peace and perspective to your day.
             </p>
             <% if (notice) { %>
                 <p class="comfort-result-notice" role="status">
@@ -32,9 +32,7 @@
                 class="comfort-result"
                 aria-labelledby="resource-title"
             >
-                <p class="comfort-meta">
-                    <%= resource.resource_type %> · <%= resource.topic %>
-                </p>
+                <p class="comfort-meta"><%= resource.topic %></p>
 
                 <h2 id="resource-title"><%= resource.title %></h2>
 
@@ -63,41 +61,29 @@
                     </p>
                 <% } %>
 
-                <form
-                    class="signup-form"
-                    action="/resources/<%= resource.id %>/save"
-                    method="post"
-                >
-                    <button type="submit">Save message</button>
-                </form>
-
-                <form
-                    class="comfort-another-form"
-                    action="/check-in/comfort"
-                    method="post"
-                >
-                    <input
-                        type="hidden"
-                        name="topic"
-                        value="<%= selectedTopic %>"
+                <div class="sunset-comfort-actions">
+                    <form
+                        class="signup-form"
+                        action="/resources/<%= resource.id %>/save"
+                        method="post"
                     >
+                        <button type="submit">Save</button>
+                    </form>
 
-                    <input
-                        type="hidden"
-                        name="resourceType"
-                        value="<%= selectedType %>"
+                    <form
+                        class="comfort-another-form"
+                        action="/check-in/comfort"
+                        method="post"
                     >
+                        <input type="hidden" name="topic" value="<%= selectedTopic %>">
+                        <input type="hidden" name="resourceType" value="<%= selectedType %>">
+                        <input type="hidden" name="previousId" value="<%= resource.id %>">
 
-                    <input
-                        type="hidden"
-                        name="previousId"
-                        value="<%= resource.id %>"
-                    >
-
-                    <button class="comfort-another-button" type="submit">
-                        Show me another
-                    </button>
-                </form>
+                        <button class="comfort-another-button" type="submit">
+                            Find another
+                        </button>
+                    </form>
+                </div>
 
             </article>
 
