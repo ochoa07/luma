@@ -5421,3 +5421,15 @@ main.welcome-screen
 main.welcome-screen .about-story {
     background: rgb(53 33 57 / 75%);
 }
+
+.library-screen .library-type {
+    background: #52364e;
+    border-color: #98758c;
+    color: #fff3df;
+}
+
+.library-screen .library-topic {
+    background: #674454;
+    border-color: #bd8790;
+    color: #ffd9c7;
+}
