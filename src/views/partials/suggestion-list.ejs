@@ -1,0 +1,82 @@
+<ul class="suggestions-list" role="list">
+                        <% suggestions.forEach((suggestion) => { %>
+                            <%
+                                const statusTone =
+                                    suggestion.status === 'approved'
+                                        ? 'approved'
+                                        : suggestion.status === 'needs_changes'
+                                            ? 'changes'
+                                            : 'default';
+                            %>
+
+                            <li class="suggestion-card">
+                                <span
+                                    class="suggestion-status suggestion-status--<%= statusTone %>"
+                                >
+                                    <%= suggestion.status.replaceAll('_', ' ') %>
+                                </span>
+
+                                <h3><%= suggestion.title %></h3>
+
+                                <div class="suggestion-actions">
+                                    <% if (suggestion.status === 'needs_changes') { %>
+                                        <a
+                                            class="suggestion-update"
+                                            href="/suggestions/<%= suggestion.id %>/edit"
+                                        >
+                                            Update suggestion
+                                        </a>
+                                    <% } %>
+
+                                    <details class="suggestion-history">
+                                        <summary>View history</summary>
+
+                                        <% if (suggestion.history.length === 0) { %>
+                                            <p>No history yet.</p>
+                                        <% } else { %>
+                                            <ol>
+                                                <% suggestion.history.forEach((event) => { %>
+                                                    <li>
+                                                        <strong class="suggestion-event-status">
+                                                            <%= event.status.replaceAll('_', ' ') %>
+                                                        </strong>
+
+                                                        <span class="suggestion-event-date">
+                                                            · <%= new Date(event.createdAt).toLocaleDateString('en-US', {
+                                                                timeZone: 'America/Denver'
+                                                            }) %>
+                                                        </span>
+
+                                                        <% if (event.feedback) { %>
+                                                            <p><%= event.feedback %></p>
+                                                        <% } %>
+                                                    </li>
+                                                <% }); %>
+                                            </ol>
+                                        <% } %>
+                                    </details>
+
+                                    <details class="suggestion-delete">
+                                        <summary>Delete</summary>
+
+                                        <form
+                                            action="/suggestions/<%= suggestion.id %>/delete"
+                                            method="post"
+                                        >
+                                            <p>
+                                                Delete this suggestion and its history?
+                                                This cannot be undone.
+                                            </p>
+
+                                            <button
+                                                class="suggestion-delete-button"
+                                                type="submit"
+                                            >
+                                                Yes, delete suggestion
+                                            </button>
+                                        </form>
+                                    </details>
+                                </div>
+                            </li>
+                        <% }); %>
+                    </ul>
