@@ -1,4 +1,5 @@
 import { listUsers, updateUserRole } from '../models/users.js';
+import { parseId } from '../utils/parse-id.js';
 
 const roles = ['member', 'contributor', 'admin'];
 
@@ -13,10 +14,10 @@ export async function showUsers(req, res) {
 }
 
 export async function submitRoleChange(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const role = req.body?.role;
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 

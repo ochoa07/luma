@@ -7,6 +7,7 @@ import {
     findSuggestionDuplicates,
     markSuggestionUpdatesRead,
 } from '../models/suggestions.js';
+import { parseId } from '../utils/parse-id.js';
 
 export function createSuggestionsController({ topics, types }) {
     function readSuggestion(body) {
@@ -35,11 +36,6 @@ export function createSuggestionsController({ topics, types }) {
             topics.includes(suggestion.topic) &&
             types.includes(suggestion.resource_type)
         );
-    }
-
-    function isValidId(value) {
-        return /^[1-9]\d*$/.test(value) &&
-            Number(value) <= 2147483647;
     }
 
     async function renderSuggestions(res, userId, {
@@ -111,12 +107,14 @@ export function createSuggestionsController({ topics, types }) {
     }
 
     async function showEditSuggestion(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return res.status(404).render('404');
         }
 
         const suggestion = await findEditableSuggestion(
-            Number(req.params.id),
+            id,
             req.session.userId
         );
 
@@ -133,11 +131,11 @@ export function createSuggestionsController({ topics, types }) {
     }
 
     async function submitSuggestionEdit(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return res.status(404).render('404');
         }
-
-        const id = Number(req.params.id);
 
         const existingSuggestion = await findEditableSuggestion(
             id,
@@ -183,12 +181,14 @@ export function createSuggestionsController({ topics, types }) {
     }
 
     async function deleteSuggestion(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return res.status(404).render('404');
         }
 
         const deleted = await deleteSuggestionByUser(
-            Number(req.params.id),
+            id,
             req.session.userId
         );
 

@@ -14,7 +14,6 @@ import adminRouter from './routes/admin.js';
 import createAdminResourcesRouter from './routes/admin-resources.js';
 import adminSuggestionsRouter from './routes/admin-suggestions.js';
 import adminUsersRouter from './routes/admin-users.js';
-import { findUserRoleById } from './models/users.js';
 import { currentUser } from './middleware/current-user.js';
 import resourcesRouter from './routes/resources.js';
 import aboutRouter from './routes/about.js';
@@ -67,14 +66,10 @@ const comfortTopics = [
 
 const resourceTypes = ['Anything', 'Scripture', 'Quote', 'Conference talk'];
 
-app.get('/', async (req, res) => {
-    const role = req.session.userId
-        ? await findUserRoleById(req.session.userId)
-        : null;
-
+app.get('/', (req, res) => {
     return res.render('home', {
         firstName: req.session.firstName ?? null,
-        role,
+        role: res.locals.currentUser?.role ?? null,
     });
 });
 

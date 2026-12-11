@@ -5,6 +5,7 @@ import {
     findSuggestionForReviewEdit,
     editSuggestionDuringReview,
 } from '../models/suggestions.js';
+import { parseId } from '../utils/parse-id.js';
 
 export async function showReviewQueue(req, res) {
     const allowedStatuses = ['submitted', 'under_review'];
@@ -58,9 +59,9 @@ export async function showReviewQueue(req, res) {
 }
 
 export async function startReview(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 
@@ -76,12 +77,12 @@ export async function startReview(req, res) {
 }
 
 export async function submitDecision(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const { decision, feedback } = req.body ?? {};
     const note = typeof feedback === 'string' ? feedback.trim() : '';
     const allowedDecisions = ['approved', 'needs_changes', 'rejected'];
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 
@@ -123,9 +124,9 @@ export async function submitDecision(req, res) {
 }
 
 export async function showReviewEdit(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 
@@ -144,9 +145,9 @@ export async function showReviewEdit(req, res) {
 }
 
 export async function submitReviewEdit(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 

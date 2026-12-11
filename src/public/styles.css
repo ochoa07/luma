@@ -5681,3 +5681,37 @@ main.admin-dashboard-screen .dashboard-action:is(:hover, :focus-visible) .dashbo
 .suggestions-screen .suggestions-past[open] > summary {
     margin-bottom: 0.75rem;
 }
+
+/* Sunset styling for the 404 and error pages */
+main.fallback-screen .fallback-card {
+    border-color: rgb(255 171 141 / 25%);
+    background:
+        radial-gradient(
+            ellipse at bottom right,
+            rgb(255 171 141 / 18%),
+            transparent 65%
+        ),
+        linear-gradient(145deg, #40293f, #2e2034);
+}
+
+main.fallback-screen .fallback-badge {
+    border-color: rgb(255 171 141 / 42%);
+    background: rgb(255 171 141 / 14%);
+    color: #ffdccb;
+}
+
+main.fallback-screen .fallback-card p {
+    color: #ead6e3;
+}
+
+main.fallback-screen .fallback-home,
+main.fallback-screen .fallback-home:visited {
+    background: #ffab8d;
+    color: #301b32;
+    font-weight: 700;
+}
+
+main.fallback-screen .fallback-home:hover {
+    background: #ffbea6;
+    color: #301b32;
+}

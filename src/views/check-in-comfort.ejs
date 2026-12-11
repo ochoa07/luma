@@ -33,18 +33,17 @@
 
                     <div class="comfort-topics">
                         <%
-                            const topics = [
-                                { value: 'Peace', symbol: '☾' },
-                                { value: 'Hope', symbol: '✦' },
-                                { value: 'Strength', symbol: '◇' },
-                                { value: 'Feeling loved', symbol: '♡' },
-                                { value: 'Direction', symbol: '↗' },
-                                {
-                                    value: 'Just something encouraging',
+                            const topicDetails = {
+                                Peace: { symbol: '☾' },
+                                Hope: { symbol: '✦' },
+                                Strength: { symbol: '◇' },
+                                'Feeling loved': { symbol: '♡' },
+                                Direction: { symbol: '↗' },
+                                'Just something encouraging': {
                                     label: 'Something encouraging',
-                                    symbol: '☀'
-                                }
-                            ];
+                                    symbol: '☀',
+                                },
+                            };
                         %>
 
                         <% topics.forEach((topic, index) => { %>
@@ -55,7 +54,7 @@
                                 <input
                                     type="radio"
                                     name="topic"
-                                    value="<%= topic.value %>"
+                                    value="<%= topic %>"
                                     required
                                 >
 
@@ -64,11 +63,11 @@
                                         class="comfort-symbol"
                                         aria-hidden="true"
                                     >
-                                        <%= topic.symbol %>
+                                        <%= topicDetails[topic]?.symbol ?? '' %>
                                     </span>
 
                                     <span class="comfort-name">
-                                        <%= topic.label || topic.value %>
+                                        <%= topicDetails[topic]?.label ?? topic %>
                                     </span>
 
                                     <span
@@ -87,8 +86,7 @@
                     <legend>What would you like to read?</legend>
 
                     <div class="comfort-types">
-                        <% ['Anything', 'Scripture', 'Quote', 'Conference talk']
-                            .forEach((type) => { %>
+                        <% types.forEach((type) => { %>
                             <label class="comfort-choice">
                                 <input
                                     type="radio"

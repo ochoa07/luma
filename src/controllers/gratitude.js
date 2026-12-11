@@ -4,6 +4,7 @@ import {
     updateEntry,
     removeEntry,
 } from '../models/gratitude.js';
+import { parseId } from '../utils/parse-id.js';
 
 export async function showGratitude(req, res) {
     const error = req.query.invalid === '1'
@@ -94,12 +95,12 @@ export async function addEntry(req, res) {
 }
 
 export async function editEntry(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const entry = typeof req.body?.entry === 'string'
         ? req.body.entry.trim()
         : '';
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 
@@ -117,9 +118,9 @@ export async function editEntry(req, res) {
 }
 
 export async function deleteEntry(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 

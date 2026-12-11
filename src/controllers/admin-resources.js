@@ -5,6 +5,7 @@ import {
     updateResource,
     deleteResource,
 } from '../models/resources.js';
+import { parseId } from '../utils/parse-id.js';
 
 export function createAdminResourcesController({ topics, types }) {
     function renderForm(res, { resource, error = null, status = 200 }) {
@@ -87,10 +88,6 @@ export function createAdminResourcesController({ topics, types }) {
         };
     }
 
-    function isValidId(value) {
-        return /^[1-9]\d*$/.test(value) && Number(value) <= 2147483647;
-    }
-
     function showNotFound(res) {
         return res.status(404).render('404');
     }
@@ -128,11 +125,13 @@ export function createAdminResourcesController({ topics, types }) {
     }
 
     async function showEditForm(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return showNotFound(res);
         }
 
-        const resource = await findResourceById(Number(req.params.id));
+        const resource = await findResourceById(id);
 
         if (!resource) {
             return showNotFound(res);
@@ -142,11 +141,12 @@ export function createAdminResourcesController({ topics, types }) {
     }
 
     async function submitEdit(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return showNotFound(res);
         }
 
-        const id = Number(req.params.id);
         const existingResource = await findResourceById(id);
 
         if (!existingResource) {
@@ -170,11 +170,13 @@ export function createAdminResourcesController({ topics, types }) {
     }
 
     async function submitDelete(req, res) {
-        if (!isValidId(req.params.id)) {
+        const id = parseId(req.params.id);
+
+        if (id === null) {
             return showNotFound(res);
         }
 
-        const deleted = await deleteResource(Number(req.params.id));
+        const deleted = await deleteResource(id);
 
         if (!deleted) {
             return showNotFound(res);

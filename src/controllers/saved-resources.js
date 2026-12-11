@@ -3,6 +3,7 @@ import {
     saveResource,
     unsaveResource,
 } from '../models/resources.js';
+import { parseId } from '../utils/parse-id.js';
 
 export async function showSavedResources(req, res) {
     const types = ['Scripture', 'Quote', 'Conference talk'];
@@ -40,10 +41,10 @@ export async function showSavedResources(req, res) {
 }
 
 export async function saveMessage(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
-        return res.status(404).send('Message not found.');
+    if (id === null) {
+        return res.status(404).render('404');
     }
 
     await saveResource(req.session.userId, id);
@@ -51,10 +52,10 @@ export async function saveMessage(req, res) {
 }
 
 export async function unsaveMessage(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
-        return res.status(404).send('Message not found.');
+    if (id === null) {
+        return res.status(404).render('404');
     }
 
     await unsaveResource(req.session.userId, id);

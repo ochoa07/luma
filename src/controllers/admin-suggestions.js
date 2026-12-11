@@ -2,6 +2,7 @@ import {
     listApprovedSuggestions,
     publishSuggestion,
 } from '../models/suggestions.js';
+import { parseId } from '../utils/parse-id.js';
 
 export async function showApprovedSuggestions(req, res) {
     const suggestions = await listApprovedSuggestions();
@@ -10,9 +11,9 @@ export async function showApprovedSuggestions(req, res) {
 }
 
 export async function submitPublication(req, res) {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (!/^[1-9]\d*$/.test(req.params.id) || id > 2147483647) {
+    if (id === null) {
         return res.status(404).render('404');
     }
 

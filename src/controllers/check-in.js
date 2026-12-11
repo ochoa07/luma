@@ -1,4 +1,5 @@
 import { findComfortResource } from '../models/resources.js';
+import { parseId } from '../utils/parse-id.js';
 
 const feelings = ['Calm', 'Tired', 'Worried', 'Hopeful'];
 
@@ -55,38 +56,38 @@ export function createCheckInController({ topics, types }) {
         });
     }
 
-    function showComfort(req, res) {
-        return res.render('check-in-comfort', {
+    function renderComfortForm(res, error = null, status = 200) {
+        return res.status(status).render('check-in-comfort', {
+            topics,
+            types,
             resource: null,
-            error: null,
+            error,
         });
+    }
+
+    function showComfort(req, res) {
+        return renderComfortForm(res);
     }
 
     async function submitComfort(req, res) {
         const { topic, resourceType, previousId } = req.body ?? {};
 
         if (!topics.includes(topic) || !types.includes(resourceType)) {
-            return res.status(400).render('check-in-comfort', {
-                resource: null,
-                error: 'Choose what would help and what kind of message you’d like.',
-            });
+            return renderComfortForm(
+                res,
+                'Choose what would help and what kind of message you’d like.',
+                400
+            );
         }
 
-        let excludeId = null;
+        const excludeId = parseId(previousId);
 
-        if (previousId !== undefined) {
-            if (
-                typeof previousId !== 'string' ||
-                !/^[1-9]\d*$/.test(previousId) ||
-                Number(previousId) > 2147483647
-            ) {
-                return res.status(400).render('check-in-comfort', {
-                    resource: null,
-                    error: 'Please choose your topic and message type again.',
-                });
-            }
-
-            excludeId = Number(previousId);
+        if (previousId !== undefined && excludeId === null) {
+            return renderComfortForm(
+                res,
+                'Please choose your topic and message type again.',
+                400
+            );
         }
 
         const resource = await findComfortResource(
@@ -96,10 +97,10 @@ export function createCheckInController({ topics, types }) {
         );
 
         if (!resource) {
-            return res.render('check-in-comfort', {
-                resource: null,
-                error: 'There’s no message available yet. Try another option.',
-            });
+            return renderComfortForm(
+                res,
+                'There’s no message available yet. Try another option.'
+            );
         }
 
         return res.render('comfort-result', {
