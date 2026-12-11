@@ -4811,9 +4811,8 @@ a.wordmark {
 
 @media (max-width: 600px) {
     .site-footer {
-        margin-inline: 18px;
-        padding-inline: 6px;
-    }
+        padding-inline: 24px;
+}
 
     .site-footer-content,
     .site-footer-bottom {
@@ -5432,4 +5431,253 @@ main.welcome-screen .about-story {
     background: #674454;
     border-color: #bd8790;
     color: #ffd9c7;
+}
+
+/* Shared Back links */
+main.welcome-screen :is(
+    .gratitude-home a,
+    .comfort-back a,
+    .review-home a,
+    .users-back a,
+    .publish-back a,
+    .resources-back a,
+    .suggestions-home a,
+    .admin-home a,
+    .library-footer a[href="/"],
+    .comfort-result-links a[href="/"],
+    .saved-actions a[href="/"],
+    a.fallback-home
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    background: rgb(53 33 57 / 55%);
+    color: #fff3df;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+main.welcome-screen :is(
+    .gratitude-home a,
+    .comfort-back a,
+    .review-home a,
+    .users-back a,
+    .publish-back a,
+    .resources-back a,
+    .suggestions-home a,
+    .admin-home a,
+    .library-footer a[href="/"],
+    .comfort-result-links a[href="/"],
+    .saved-actions a[href="/"],
+    a.fallback-home
+):hover {
+    background: rgb(53 33 57 / 75%);
+    color: #fff3df;
+    text-decoration: underline;
+}
+
+/* Add the arrow where the existing link text doesn’t have one. */
+main.welcome-screen :is(
+    .comfort-result-links a[href="/"],
+    .saved-actions a[href="/"],
+    a.fallback-home
+)::before {
+    content: "←" / "";
+}
+
+main.saved-screen .saved-empty {
+    padding: 2rem 1.25rem;
+    border: 1px dashed #8273a6;
+    border-radius: 20px;
+    background: rgb(192 157 246 / 6%);
+    text-align: center;
+}
+
+main.saved-screen .saved-empty > span {
+    color: #e8b9f3;
+    font-size: 2.5rem;
+}
+
+main.saved-screen .saved-empty h2 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+main.saved-screen .saved-empty p {
+    margin: 0;
+    color: #c9c9e3;
+}
+
+main.saved-screen .saved-empty .saved-primary {
+    margin-top: 1.25rem;
+}
+
+.saved-screen .saved-result-count {
+    margin: 2rem 0 22px;
+    color: #c9c2df;
+    text-align: left;
+}
+
+main.welcome-screen :is(
+    .gratitude-empty, .saved-empty, .library-empty, .review-empty,
+    .publish-empty, .users-empty, .resources-empty, .suggestions-empty
+) {
+    padding: 2rem 1.25rem;
+    border: 1px dashed #8273a6;
+    border-radius: 20px;
+    background: rgb(192 157 246 / 6%);
+    text-align: center;
+}
+
+main.welcome-screen :is(
+    .gratitude-empty, .saved-empty, .library-empty, .review-empty,
+    .publish-empty, .users-empty, .resources-empty, .suggestions-empty
+) > span {
+    color: #e8b9f3;
+    font-size: 2.5rem;
+}
+
+main.welcome-screen :is(
+    .gratitude-empty, .saved-empty, .library-empty, .review-empty,
+    .publish-empty, .users-empty, .resources-empty, .suggestions-empty
+) > :is(h2, h3) {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+main.welcome-screen :is(
+    .gratitude-empty, .saved-empty, .library-empty, .review-empty,
+    .publish-empty, .users-empty, .resources-empty, .suggestions-empty
+) > p {
+    margin: 0;
+    color: #c9c9e3;
+}
+
+main.review-screen .review-result-count {
+    margin: 2rem 0 22px;
+    text-align: left;
+}
+
+.resources-screen .resources-edit,
+.resources-screen .resources-edit:visited {
+    border-color: rgb(255 181 151 / 48%);
+    background: rgb(255 181 151 / 16%);
+    color: #ffdccb;
+}
+
+.resources-screen .resources-edit:hover {
+    background: rgb(255 181 151 / 25%);
+}
+
+main.resources-screen .resources-badges .resources-status--published {
+    border-color: rgb(255 181 151 / 40%);
+    background: rgb(255 181 151 / 12%);
+    color: #ffdccb;
+}
+
+.resource-editor-screen .resource-editor-publish {
+    border-color: rgb(255 181 151 / 40%);
+    background: rgb(255 181 151 / 12%);
+}
+
+.resource-editor-screen .resource-editor-publish input {
+    accent-color: var(--peach, #ffab8d);
+}
+
+.resource-editor-screen .resource-editor-submit {
+    background: var(--peach, #ffab8d);
+    color: #301b32;
+}
+
+.resource-editor-screen .resource-editor-submit:hover {
+    background: #ffbea6;
+}
+
+.publish-screen .publish-review-link,
+.publish-screen .publish-review-link:visited {
+    border-color: rgb(255 181 151 / 48%);
+    background: rgb(255 181 151 / 16%);
+    color: #ffdccb;
+}
+
+.publish-screen .publish-review-link:hover {
+    background: rgb(255 181 151 / 25%);
+}
+
+.publish-screen .publish-empty .publish-review-link {
+    margin-top: 1.25rem;
+}
+
+.users-screen .users-badge--member {
+    border-color: rgb(255 243 223 / 32%);
+    background: rgb(255 243 223 / 10%);
+    color: #fff3df;
+}
+
+.users-screen .users-badge--contributor {
+    border-color: rgb(255 181 151 / 48%);
+    background: rgb(255 181 151 / 16%);
+    color: #ffdccb;
+}
+
+/* Admin dashboard */
+
+main.admin-dashboard-screen .dashboard-stat {
+    padding: 1rem;
+    border-color: rgb(255 181 151 / 28%);
+    background: rgb(255 181 151 / 12%);
+}
+
+main.admin-dashboard-screen .dashboard-stat dd {
+    margin-top: 0.25rem;
+    color: var(--peach, #ffab8d);
+}
+
+main.admin-dashboard-screen .dashboard-action {
+    padding-right: 4rem;
+}
+
+main.admin-dashboard-screen .dashboard-action-arrow {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgb(255 181 151 / 14%);
+    color: #ffdccb;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+main.admin-dashboard-screen .dashboard-action:is(:hover, :focus-visible) {
+    border-color: rgb(255 181 151 / 55%);
+}
+
+main.admin-dashboard-screen .dashboard-action:is(:hover, :focus-visible) .dashboard-action-arrow {
+    background: rgb(255 181 151 / 28%);
+}
+
+.suggestions-screen .suggestions-past {
+    margin-top: 1.5rem;
+}
+
+.suggestions-screen .suggestions-past > summary {
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(255 181 151 / 35%);
+    border-radius: 0.65rem;
+    background: rgb(255 181 151 / 12%);
+    color: #ffdccb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.suggestions-screen .suggestions-past[open] > summary {
+    margin-bottom: 0.75rem;
 }

@@ -77,6 +77,14 @@
                 </div>
             </form>
 
+            <% if (!searchError) { %>
+                <p class="saved-result-count">
+                    <%= resources.length %>
+                    <%= resources.length === 1 ? 'saved resource' : 'saved resources' %>
+                    shown
+                </p>
+            <% } %>
+
             <% if (searchError) { %>
                 <p
                     id="saved-search-error"
@@ -87,40 +95,18 @@
                 </p>
             <% } else if (resources.length === 0) { %>
                 <div class="saved-empty">
-                    <span class="saved-empty-symbol" aria-hidden="true">
-                        ♡
-                    </span>
+                    <span aria-hidden="true">✧</span>
 
                     <% if (search || resourceType) { %>
                         <h2>No matching saved messages.</h2>
-
-                        <p>
-                            Try another word or clear your filters
-                            to see your collection.
-                        </p>
-
-                        <a class="saved-primary" href="/saved">
-                            View all saved messages
-                        </a>
+                        <p>Try another word or clear your filters to see your collection.</p>
+                        <a class="saved-primary" href="/saved">View all saved messages</a>
                     <% } else { %>
                         <h2>Your collection starts here.</h2>
-
-                        <p>
-                            When a message means something to you,
-                            save it and you’ll find it here.
-                        </p>
-
-                        <a class="saved-primary" href="/resources">
-                            Explore resources
-                        </a>
+                        <p>When a message means something to you, save it and you’ll find it here.</p>
                     <% } %>
                 </div>
             <% } else { %>
-                <p class="saved-result-count">
-                    <%= resources.length %>
-                    <%= resources.length === 1 ? 'message' : 'messages' %>
-                    shown
-                </p>
 
                 <ul class="saved-list" role="list">
                     <% resources.forEach((resource) => { %>
@@ -183,7 +169,7 @@
                     Explore resources
                 </a>
 
-                <a class="saved-primary" href="/">Back home</a>
+                <a href="/">Back home</a>
             </div>
         </section>
     </main>

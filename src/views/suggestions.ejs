@@ -200,88 +200,27 @@
                         <p>Your suggestions will show up here.</p>
                     </div>
                 <% } else { %>
-                    <ul class="suggestions-list" role="list">
-                        <% suggestions.forEach((suggestion) => { %>
-                            <%
-                                const statusTone =
-                                    suggestion.status === 'approved'
-                                        ? 'approved'
-                                        : suggestion.status === 'needs_changes'
-                                            ? 'changes'
-                                            : 'default';
-                            %>
+                    <%
+                        const isPast = (suggestion) =>
+                            ['published', 'rejected'].includes(suggestion.status);
+                        const activeSuggestions = suggestions.filter((suggestion) => !isPast(suggestion));
+                        const pastSuggestions = suggestions.filter(isPast);
+                    %>
 
-                            <li class="suggestion-card">
-                                <span
-                                    class="suggestion-status suggestion-status--<%= statusTone %>"
-                                >
-                                    <%= suggestion.status.replaceAll('_', ' ') %>
-                                </span>
+                    <h3>Active suggestions</h3>
 
-                                <h3><%= suggestion.title %></h3>
+                    <% if (activeSuggestions.length === 0) { %>
+                        <p>No suggestions in progress.</p>
+                    <% } else { %>
+                        <%- include('partials/suggestion-list', { suggestions: activeSuggestions }) %>
+                    <% } %>
 
-                                <div class="suggestion-actions">
-                                    <% if (suggestion.status === 'needs_changes') { %>
-                                        <a
-                                            class="suggestion-update"
-                                            href="/suggestions/<%= suggestion.id %>/edit"
-                                        >
-                                            Update suggestion
-                                        </a>
-                                    <% } %>
-
-                                    <details class="suggestion-history">
-                                        <summary>View history</summary>
-
-                                        <% if (suggestion.history.length === 0) { %>
-                                            <p>No history yet.</p>
-                                        <% } else { %>
-                                            <ol>
-                                                <% suggestion.history.forEach((event) => { %>
-                                                    <li>
-                                                        <strong class="suggestion-event-status">
-                                                            <%= event.status.replaceAll('_', ' ') %>
-                                                        </strong>
-
-                                                        <span class="suggestion-event-date">
-                                                            · <%= new Date(event.createdAt).toLocaleDateString('en-US', {
-                                                                timeZone: 'America/Denver'
-                                                            }) %>
-                                                        </span>
-
-                                                        <% if (event.feedback) { %>
-                                                            <p><%= event.feedback %></p>
-                                                        <% } %>
-                                                    </li>
-                                                <% }); %>
-                                            </ol>
-                                        <% } %>
-                                    </details>
-
-                                    <details class="suggestion-delete">
-                                        <summary>Delete</summary>
-
-                                        <form
-                                            action="/suggestions/<%= suggestion.id %>/delete"
-                                            method="post"
-                                        >
-                                            <p>
-                                                Delete this suggestion and its history?
-                                                This cannot be undone.
-                                            </p>
-
-                                            <button
-                                                class="suggestion-delete-button"
-                                                type="submit"
-                                            >
-                                                Yes, delete suggestion
-                                            </button>
-                                        </form>
-                                    </details>
-                                </div>
-                            </li>
-                        <% }); %>
-                    </ul>
+                    <% if (pastSuggestions.length > 0) { %>
+                        <details class="suggestions-past"<% if (pastSuggestions.some((suggestion) => suggestion.has_unread_update)) { %> open<% } %>>
+                            <summary>Past suggestions (<%= pastSuggestions.length %>)</summary>
+                            <%- include('partials/suggestion-list', { suggestions: pastSuggestions }) %>
+                        </details>
+                    <% } %>
                 <% } %>
             </section>
 

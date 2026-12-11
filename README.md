@@ -8,56 +8,59 @@ The idea came from a classmate who shared a scripture that had helped his mom th
 
 ## Features
 
-### Comfort and resources
+### Accounts and navigation
 
-- Check in by choosing feelings and writing an optional reflection.
-- Choose what you need, such as peace, hope, or strength.
-- Receive a published scripture, quote, or conference talk.
-- Request another matching resource without immediately repeating the current message when another match exists.
-- Browse published resources and search titles and messages.
-- Filter resources by topic and type.
-- Save resources and search or filter your saved collection.
-- View authors, sources, and original links when provided.
+- Create an account, sign in, and sign out. The home page welcomes signed-in users by first name.
+- See navigation options for your role. Protected pages check permissions on the server.
+- Read Luma’s story and use the shared navigation and footer. The app includes custom error and page-not-found pages.
 
-### Gratitude journal
+### Comfort check-in and resource library
 
-- Create, edit, and delete private gratitude entries.
-- Get writing prompts without replacing your own words.
-- Read past entries on a separate journal page.
-- View automatically recorded dates and times in Mountain Time.
-- Search entries and filter by an inclusive date range.
+- Choose how you feel and write an optional reflection.
+- Choose a topic such as peace, hope, strength, or direction, and pick a scripture, quote, conference talk, or any type.
+- Get a randomly selected published resource that matches your choices. **Find another** skips the current resource when there is another match and explains when there is only one.
+- Search resource titles and messages, filter by topic and type, and open original source links when available.
+- Save and remove resources in a personal collection. Search or filter saved resources separately.
 
-### Community suggestions
+### Private gratitude journal
 
-- Suggest a resource for review.
-- Receive warnings about matching titles in published resources or your own suggestions.
-- Review possible duplicates and submit anyway when appropriate.
-- Track suggestion status and review history.
-- Update suggestions when changes are requested.
-- Delete your own suggestions.
-- See an unread updates badge and mark updates as read.
+- Create, edit, and delete your own gratitude entries.
+- Get a writing prompt without replacing your draft. See your two most recent entries on the writing page.
+- Open your full journal to search by text or filter by an inclusive date range. Dates are displayed in Mountain Time.
 
-### Review and administration
+### Suggestions and notifications
 
-- Contributors can start reviews, approve, request changes, or reject suggestions.
-- Reviewers can correct wording while a suggestion is under review.
-- Reviewer corrections are recorded in the suggestion history.
-- Review queues can be filtered by status, topic, and resource type.
-- Admins can publish approved suggestions.
-- Admins can create, edit, publish, and delete resources.
-- Admins can manage account roles and view dashboard counts.
+- Submit a resource suggestion. Luma checks for similar titles in the public library and your own suggestions and lets you review the possible duplicates before continuing.
+- See the current status and open **View history** for feedback and status changes. Edit and resubmit when a reviewer requests changes, or delete your own suggestion.
+- See submissions in **Active suggestions** while they are in progress. Published and rejected suggestions move to **Past suggestions**.
+- The header bell shows how many of your suggestions have unread updates. Use **Mark all updates as read** to clear the badge. Past suggestions opens automatically when it contains an unread update.
 
-### Shared pages
+### Contributor review and admin tools
 
-- Public Our Story page explaining why Luma was created.
-- Shared navigation, footer, and active page indicators.
-- Custom error and page-not-found pages.
+- Filter the review queue by status, topic, and resource type.
+- Start a review, correct wording, approve, request changes, or reject a suggestion. Reviewer edits and decisions are recorded in the history.
+- Publish approved suggestions to the resource library. Create, edit, publish, and delete resources, and add attribution, sources, and links.
+- View user, resource, and suggestion totals on the admin dashboard and manage account roles.
+
+## How a suggestion becomes a resource
+
+1. A **member** submits a suggestion and sees it marked **Submitted**.
+2. A **contributor** starts the review and can leave feedback. If changes are requested, the member can edit and resubmit.
+3. An **admin** publishes an approved suggestion. It appears in the library, and the original suggestion keeps its history under **Past suggestions**.
 
 ## Account roles
 
 - **Member:** uses comfort resources, saved messages, the gratitude journal, and resource suggestions.
 - **Contributor:** has member features and can review suggestions.
 - **Admin:** has contributor features and can manage resources, publish approved suggestions, and manage user roles.
+
+## Test accounts
+
+These are the demo account emails used in local testing.
+
+- Member: `member@luma.example`
+- Contributor: `contributor@luma.example`
+- Admin: `admin@luma.example`
 
 ## Technology
 
@@ -69,8 +72,6 @@ The idea came from a classmate who shared a scripture that had helped his mom th
 - express-session and connect-pg-simple
 - HTML, CSS, and browser JavaScript
 - Render deployment
-
-Resources are currently added manually or through community suggestions. Luma does not currently use an external content API.
 
 ## Project structure
 
@@ -115,29 +116,27 @@ Use `npm start` to run without development file watching.
 
 Do not commit `.env` or real credentials.
 
-## Database notes
+## Database schema
 
-The main tables store users, resources, saved resources, gratitude entries, resource suggestions, and suggestion status history.
+![Luma PostgreSQL entity relationship diagram](./luma-erd.png)
 
-Journal entries and saved resources are associated with their owner. Suggestions also keep a history of review decisions and corrections.
+The diagram shows Luma’s six application tables and its PostgreSQL session table. Users own gratitude entries and resource suggestions. The saved resources table connects users and resources in a many-to-many relationship. Suggestion status history records each change and can reference the user who made it. Sessions are stored separately.
 
 Apply database changes to both local and deployed databases. Pushing code does not automatically run the SQL files.
 
-## Verification
+## Manual verification
 
-Manual checks cover:
+1. Register, sign in, and sign out. Try opening an admin page as a member to check role restrictions.
+2. Complete a comfort check-in. Search and filter the library, request another matching resource, and save and remove a resource.
+3. Create, search, edit, and delete a journal entry. Try filtering by date.
+4. Submit a suggestion as a member. Review it as a contributor, then publish it as an admin.
+5. Return to the member account. Check the notification badge and history, then mark the updates as read.
 
-- Registration, sign-in, and sign-out.
-- Role restrictions and ownership of private records.
-- Resource search, filters, saving, and removal.
-- Comfort matching and requesting another resource.
-- Journal creation, editing, deletion, prompts, search, and dates.
-- Duplicate suggestion warnings.
-- Suggestion review, corrections, resubmission, and publishing.
-- Unread update badges and marking updates as read.
-- Empty states and invalid form submissions.
+## Known limitations
 
-The project does not currently have an automated test suite. A final deployment and requirements review is still planned.
+- Admins add source links after publishing a suggestion. The member suggestion form has no source URL field.
+- The Manage resources and Manage users pages load their full lists.
+- The project is tested manually.
 
 ## Author
 

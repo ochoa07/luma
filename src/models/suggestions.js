@@ -1,8 +1,21 @@
 import { pool } from '../db.js';
 
+const hasUnreadUpdate = `EXISTS (
+    SELECT 1
+    FROM suggestion_status_history AS h
+    WHERE h.suggestion_id = s.id
+      AND h.id > s.last_read_history_id
+      AND h.changed_by IS DISTINCT FROM s.user_id
+      AND (
+          h.feedback IS NOT NULL
+          OR h.status IN ('needs_changes', 'approved', 'rejected', 'published')
+      )
+)`;
+
 export async function listSuggestionsByUser(userId) {
     const { rows } = await pool.query(
         `SELECT s.id, s.title, s.status,
+            ${hasUnreadUpdate} AS has_unread_update,
             COALESCE(
                 (
                     SELECT json_agg(
@@ -301,22 +314,7 @@ export async function countUnreadSuggestionUpdates(userId) {
         `SELECT COUNT(*)::integer AS count
          FROM resource_suggestions AS s
          WHERE s.user_id = $1
-           AND EXISTS (
-               SELECT 1
-               FROM suggestion_status_history AS h
-               WHERE h.suggestion_id = s.id
-                 AND h.id > s.last_read_history_id
-                 AND h.changed_by IS DISTINCT FROM s.user_id
-                 AND (
-                     h.feedback IS NOT NULL
-                     OR h.status IN (
-                         'needs_changes',
-                         'approved',
-                         'rejected',
-                         'published'
-                     )
-                 )
-           )`,
+           AND ${hasUnreadUpdate}`,
         [userId]
     );
 
