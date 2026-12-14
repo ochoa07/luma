@@ -56,7 +56,7 @@ The idea came from a classmate who shared a scripture that had helped his mom th
 
 ## Test accounts
 
-These are the demo account emails used in local testing.
+These are the demo account emails available on the live Render application.
 
 - Member: `member@luma.example`
 - Contributor: `contributor@luma.example`
