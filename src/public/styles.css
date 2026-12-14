@@ -5769,3 +5769,8 @@ main.fallback-screen .fallback-home:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.comfort-result-screen::after {
+    content: none;
+    display: none;
+}
