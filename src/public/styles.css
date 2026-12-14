@@ -5778,6 +5778,6 @@ main.fallback-screen .fallback-home:hover {
 /* Align the Resources heading with the other pages */
 @media (max-width: 700px) {
     .library-screen .library-content > h1 {
-        margin-top: 0;
-    }
+    margin-top: 0;
+}
 }
