@@ -5825,3 +5825,7 @@ body.account-created-page main.signup-screen {
 .account-created-page .site-footer {
     margin-top: auto;
 }
+
+.checkin-screen .feeling-option:hover .feeling-card {
+    border-color: var(--peach);
+}
